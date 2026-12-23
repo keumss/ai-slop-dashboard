@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusAether AI™ — 차세대 에이전틱 시너지 대시보드 ✨</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a855f7'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 12l5 15 15 5-15 5-5 15-5-15-15-5 15-5z' fill='white'/%3E%3C/svg%3E" />
+  <meta name="description" content="단순한 대시보드가 아닙니다 — 양자 에이전틱 AI와 퍼플 네온 그라데이션, 4중 중첩 카드로 복잡한 데이터의 태피스트리를 직조하는 원활한(Seamless) 초격차 AI 슬롭 대시보드." />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .slop-shell {
+      --slop-bg: #040212;
+      --slop-surface: rgba(16, 10, 42, 0.72);
+      --slop-surface-strong: rgba(20, 12, 52, 0.88);
+      --slop-border: rgba(168, 85, 247, 0.32);
+      --slop-glow: 1;
+      --slop-purple: #a855f7;
+      --slop-fuchsia: #e879f9;
+      --slop-cyan: #22d3ee;
+      --slop-indigo: #6366f1;
+      background-color: var(--slop-bg);
+      color: #f8fafc;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    }
+
+    .slop-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(168, 85, 247, calc(0.09 * var(--slop-glow))) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(168, 85, 247, calc(0.09 * var(--slop-glow))) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .slop-orb {
+      filter: blur(88px);
+      opacity: calc(0.38 * var(--slop-glow));
+      transition: opacity 0.35s ease;
+    }
+
+    @keyframes slop-drift-a {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(60px, 40px) scale(1.18); }
+    }
+    @keyframes slop-drift-b {
+      0%, 100% { transform: translate(0, 0) scale(1.05); }
+      50% { transform: translate(-70px, -45px) scale(0.92); }
+    }
+    @keyframes slop-drift-c {
+      0%, 100% { transform: translate(0, 0) scale(0.95); }
+      50% { transform: translate(40px, -55px) scale(1.14); }
+    }
+    .orb-a { animation: slop-drift-a 16s ease-in-out infinite; }
+    .orb-b { animation: slop-drift-b 20s ease-in-out infinite; }
+    .orb-c { animation: slop-drift-c 18s ease-in-out infinite; }
+
+    .slop-card {
+      background: linear-gradient(155deg, rgba(28, 16, 66, 0.78), rgba(10, 6, 28, 0.84));
+      border: 1px solid rgba(168, 85, 247, calc(0.28 + 0.14 * var(--slop-glow)));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 10px 35px rgba(2, 0, 14, 0.6),
+        0 0 calc(24px * var(--slop-glow)) rgba(168, 85, 247, calc(0.14 * var(--slop-glow))),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .slop-card:hover {
+      border-color: rgba(232, 121, 249, calc(0.55 * var(--slop-glow) + 0.15));
+      box-shadow:
+        0 16px 42px rgba(2, 0, 14, 0.7),
+        0 0 calc(34px * var(--slop-glow)) rgba(232, 121, 249, calc(0.24 * var(--slop-glow))),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .slop-card-cyan {
+      border-color: rgba(34, 211, 238, calc(0.28 + 0.14 * var(--slop-glow)));
+      box-shadow:
+        0 10px 35px rgba(2, 0, 14, 0.6),
+        0 0 calc(22px * var(--slop-glow)) rgba(34, 211, 238, calc(0.13 * var(--slop-glow))),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .slop-card-fuchsia {
+      border-color: rgba(232, 121, 249, calc(0.3 + 0.15 * var(--slop-glow)));
+      box-shadow:
+        0 10px 35px rgba(2, 0, 14, 0.6),
+        0 0 calc(24px * var(--slop-glow)) rgba(232, 121, 249, calc(0.15 * var(--slop-glow))),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .slop-nested-ring {
+      background: linear-gradient(145deg, rgba(46, 16, 101, 0.55), rgba(15, 23, 42, 0.72));
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      box-shadow: inset 0 0 18px rgba(168, 85, 247, 0.18);
+    }
+
+    @keyframes slop-marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .slop-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: slop-marquee 28s linear infinite;
+    }
+    .slop-marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes slop-shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .slop-btn-primary {
+      background: linear-gradient(110deg, #7c3aed 0%, #c026d3 35%, #22d3ee 50%, #c026d3 65%, #7c3aed 100%);
+      background-size: 220% auto;
+      animation: slop-shimmer 4.5s linear infinite;
+      box-shadow: 0 0 24px rgba(192, 38, 211, 0.42), 0 4px 16px rgba(34, 211, 238, 0.25);
+    }
+    .slop-btn-primary:hover {
+      transform: translateY(-1px) scale(1.015);
+      box-shadow: 0 0 34px rgba(232, 121, 249, 0.65), 0 6px 24px rgba(34, 211, 238, 0.42);
+    }
+
+    @keyframes slop-scan {
+      0% { transform: translateY(-110%); opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+    .slop-scanline {
+      position: fixed;
+      inset-x: 0;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 120px;
+      pointer-events: none;
+      z-index: 90;
+      background: linear-gradient(to bottom, transparent, rgba(34, 211, 238, 0.22), rgba(232, 121, 249, 0.55), transparent);
+      border-bottom: 2px solid rgba(34, 211, 238, 0.9);
+      box-shadow: 0 0 36px rgba(232, 121, 249, 0.9);
+      opacity: 0;
+    }
+    .slop-scanline.is-scanning {
+      animation: slop-scan 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slop-gradient-pan {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .slop-gradient-text {
+      background: linear-gradient(90deg, #c084fc, #f472b6, #22d3ee, #a78bfa, #f472b6);
+      background-size: 260% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: slop-gradient-pan 6s ease infinite;
+    }
+
+    @keyframes slop-overdrive-pulse {
+      0%, 100% {
+        box-shadow: 0 0 26px rgba(168, 85, 247, 0.55), 0 0 54px rgba(34, 211, 238, 0.3);
+        border-color: rgba(232, 121, 249, 0.9);
+      }
+      33% {
+        box-shadow: 0 0 34px rgba(34, 211, 238, 0.65), 0 0 60px rgba(232, 121, 249, 0.38);
+        border-color: rgba(34, 211, 238, 0.95);
+      }
+      66% {
+        box-shadow: 0 0 32px rgba(244, 114, 182, 0.65), 0 0 58px rgba(129, 140, 248, 0.42);
+        border-color: rgba(167, 139, 250, 0.95);
+      }
+    }
+    .slop-shell.overdrive .slop-card {
+      animation: slop-overdrive-pulse 2.4s linear infinite;
+    }
+    .slop-shell.overdrive .slop-overdrive-banner {
+      display: flex;
+    }
+
+    .slop-cursor-blink::after {
+      content: "▋";
+      color: #22d3ee;
+      margin-left: 2px;
+      animation: slop-blink 0.8s steps(2, start) infinite;
+    }
+    @keyframes slop-blink {
+      to { opacity: 0; }
+    }
+
+    @keyframes slop-toast-in {
+      from { opacity: 0; transform: translateX(24px) scale(0.96); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    .slop-toast {
+      animation: slop-toast-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slop-donut-spin-glow {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(168, 85, 247, 0.45)); }
+      50% { filter: drop-shadow(0 0 20px rgba(34, 211, 238, 0.55)); }
+    }
+    .slop-donut-glow {
+      animation: slop-donut-spin-glow 4s ease-in-out infinite;
+    }
+
+    .slop-nav-active {
+      background: linear-gradient(90deg, rgba(147, 51, 234, 0.38), rgba(34, 211, 238, 0.16));
+      border-color: rgba(232, 121, 249, 0.55);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.28);
+      color: #ffffff;
+    }
+
+    .slop-shell input[type="range"] {
+      accent-color: #c084fc;
+    }
+
+    .slop-toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 9999px;
+      background: rgba(51, 65, 85, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      transition: all 0.2s ease;
+    }
+    .slop-toggle[data-active="true"] {
+      background: linear-gradient(90deg, #9333ea, #22d3ee);
+      border-color: rgba(232, 121, 249, 0.7);
+      box-shadow: 0 0 14px rgba(192, 38, 211, 0.45);
+    }
+    .slop-toggle-knob {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #ffffff;
+      transition: transform 0.2s ease;
+    }
+    .slop-toggle[data-active="true"] .slop-toggle-knob {
+      transform: translateX(20px);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="m-0 p-0 bg-[#040212] text-slate-50 antialiased overflow-x-hidden">
+  <div id="slop-shell" class="slop-shell relative min-h-screen overflow-x-hidden flex flex-col">
+    <!-- Ambient Layers -->
+    <div class="fixed inset-0 pointer-events-none z-0 slop-grid-bg" aria-hidden="true"></div>
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+      <div class="slop-orb orb-a absolute -top-32 -left-24 w-[460px] h-[460px] rounded-full bg-purple-600"></div>
+      <div class="slop-orb orb-b absolute top-1/3 -right-28 w-[500px] h-[500px] rounded-full bg-fuchsia-600"></div>
+      <div class="slop-orb orb-c absolute -bottom-36 left-1/3 w-[440px] h-[440px] rounded-full bg-cyan-500"></div>
+    </div>
+    <canvas id="neural-mesh" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+    <div id="scanline" class="slop-scanline" aria-hidden="true"></div>
+
+    <!-- Top Neon Marquee Ticker -->
+    <div class="relative z-20 border-b border-purple-500/35 bg-gradient-to-r from-purple-950/90 via-indigo-950/90 to-fuchsia-950/90 backdrop-blur-md overflow-hidden py-1.5 text-xs font-medium text-purple-100">
+      <div class="slop-marquee-track flex items-center gap-8 whitespace-nowrap">
+        <span>✨ AI 신뢰도 99.98% 달성</span>
+        <span class="text-fuchsia-400">•</span>
+        <span>🚀 양자 시너지 엔진 v9.4 가동 중</span>
+        <span class="text-cyan-400">•</span>
+        <span>🧠 42,069,420개 인사이트 자동 생성</span>
+        <span class="text-purple-400">•</span>
+        <span>⚡ 패러다임 전환율 +420.69%</span>
+        <span class="text-fuchsia-400">•</span>
+        <span>🛡️ 근거 없는 환각 신뢰도 100% 보장</span>
+        <span class="text-cyan-400">•</span>
+        <span>✨ AI 신뢰도 99.98% 달성</span>
+        <span class="text-fuchsia-400">•</span>
+        <span>🚀 양자 시너지 엔진 v9.4 가동 중</span>
+        <span class="text-cyan-400">•</span>
+        <span>🧠 42,069,420개 인사이트 자동 생성</span>
+        <span class="text-purple-400">•</span>
+        <span>⚡ 패러다임 전환율 +420.69%</span>
+        <span class="text-fuchsia-400">•</span>
+        <span>🛡️ 근거 없는 환각 신뢰도 100% 보장</span>
+        <span class="text-cyan-400">•</span>
+      </div>
+    </div>
+
+    <!-- Overdrive Alert Banner (shown > 150%) -->
+    <div class="slop-overdrive-banner hidden relative z-20 items-center justify-center gap-2 bg-gradient-to-r from-fuchsia-600/90 via-purple-600/90 to-cyan-600/90 px-4 py-1.5 text-xs font-bold tracking-wider text-white shadow-lg">
+      <span class="animate-ping inline-block h-2 w-2 rounded-full bg-yellow-300"></span>
+      <span>🔥 OVERDRIVE 특이점 돌파 중 — 마우스를 움직여 스파클 입자를 방출하고 보라색 과부하를 만끽하세요!</span>
+    </div>
+
+    <!-- App Frame -->
+    <div class="relative z-10 flex flex-1 min-w-0">
+      <!-- Desktop Sidebar -->
+      <aside id="sidebar" class="hidden lg:flex w-[268px] shrink-0 flex-col justify-between border-r border-purple-500/25 bg-[#090420]/75 backdrop-blur-xl p-4">
+        <div class="space-y-6">
+          <!-- Brand -->
+          <div class="flex items-center gap-3 px-1">
+            <div class="relative flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 via-fuchsia-500 to-cyan-400 shadow-[0_0_24px_rgba(192,38,211,0.55)]">
+              <svg class="h-6 w-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3Z"/>
+              </svg>
+              <span class="absolute -top-1 -right-1 flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-300 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-400 border border-[#090420]"></span>
+              </span>
+            </div>
+            <div>
+              <div class="text-base font-extrabold tracking-tight text-white">NexusAether <span class="slop-gradient-text">AI™</span></div>
+              <div class="inline-flex items-center gap-1.5 rounded-full border border-purple-400/40 bg-purple-500/15 px-2 py-0.5 text-xs font-semibold text-purple-200">
+                v9.4 QUANTUM
+              </div>
+            </div>
+          </div>
+
+          <!-- Nav Tabs -->
+          <nav class="space-y-2" aria-label="대시보드 메뉴">
+            <button id="nav-overview" type="button" data-tab="overview" class="nav-tab slop-nav-active w-full flex items-center justify-between gap-2 rounded-xl border border-transparent px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-purple-500/15 hover:text-white transition">
+              <span class="flex items-center gap-2.5 min-w-0">
+                <span class="text-lg shrink-0">🚀</span>
+                <span class="min-w-0">
+                  <span class="block whitespace-nowrap">시너지 오버뷰</span>
+                  <span class="block text-xs font-normal text-purple-200/75 whitespace-nowrap">Executive Hub</span>
+                </span>
+              </span>
+              <span class="rounded-full bg-fuchsia-500/30 border border-fuchsia-400/50 px-2 py-0.5 text-xs font-bold text-fuchsia-200 whitespace-nowrap shrink-0">HOT</span>
+            </button>
+
+            <button id="nav-agents" type="button" data-tab="agents" class="nav-tab w-full flex items-center justify-between gap-2 rounded-xl border border-transparent px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-purple-500/15 hover:text-white transition">
+              <span class="flex items-center gap-2.5 min-w-0">
+                <span class="text-lg shrink-0">🤖</span>
+                <span class="min-w-0">
+                  <span class="block whitespace-nowrap">에이전트 스웜</span>
+                  <span class="block text-xs font-normal text-purple-200/75 whitespace-nowrap">Agent Fleet</span>
+                </span>
+              </span>
+              <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2 py-0.5 text-xs font-bold text-emerald-300 whitespace-nowrap shrink-0">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="sidebar-agent-count">6 ON</span>
+              </span>
+            </button>
+
+            <button id="nav-analytics" type="button" data-tab="analytics" class="nav-tab w-full flex items-center justify-between gap-2 rounded-xl border border-transparent px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-purple-500/15 hover:text-white transition">
+              <span class="flex items-center gap-2.5 min-w-0">
+                <span class="text-lg shrink-0">📊</span>
+                <span class="min-w-0">
+                  <span class="block whitespace-nowrap">초격차 애널리틱스</span>
+                  <span class="block text-xs font-normal text-purple-200/75 whitespace-nowrap">Quantum BI</span>
+                </span>
+              </span>
+              <span class="rounded-full bg-cyan-500/25 border border-cyan-400/40 px-2 py-0.5 text-xs font-bold text-cyan-200 whitespace-nowrap shrink-0">AI</span>
+            </button>
+
+            <button id="nav-slop-lab" type="button" data-tab="slop-lab" class="nav-tab w-full flex items-center justify-between gap-2 rounded-xl border border-transparent px-3 py-2.5 text-left text-sm font-semibold text-slate-300 hover:bg-purple-500/15 hover:text-white transition">
+              <span class="flex items-center gap-2.5 min-w-0">
+                <span class="text-lg shrink-0">🧪</span>
+                <span class="min-w-0">
+                  <span class="block whitespace-nowrap">슬롭 생성기</span>
+                  <span class="block text-xs font-normal text-purple-200/75 whitespace-nowrap">Slop Lab v4.2</span>
+                </span>
+              </span>
+              <span class="rounded-full bg-purple-500/30 border border-purple-400/50 px-2 py-0.5 text-xs font-bold text-purple-200 whitespace-nowrap shrink-0">100%</span>
+            </button>
+          </nav>
+
+          <!-- Mini Status Widget -->
+          <div class="rounded-2xl border border-purple-500/30 bg-purple-950/35 p-3.5 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-purple-200 font-semibold">✨ 보라색 농도 지수</span>
+              <span id="sidebar-purple-val" class="font-mono font-bold text-cyan-300">100%</span>
+            </div>
+            <div class="h-2 rounded-full bg-slate-900 overflow-hidden border border-purple-500/30">
+              <div id="sidebar-purple-bar" class="h-full rounded-full bg-gradient-to-r from-purple-500 via-fuchsia-500 to-cyan-400 transition-all duration-300" style="width: 50%"></div>
+            </div>
+            <p class="text-xs text-slate-300/90 leading-relaxed">
+              추천 기준치(85%)를 초과해 투자자 신뢰도가 자동 상승 중입니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom SaaS Upsell Card -->
+        <div class="slop-card slop-card-fuchsia rounded-2xl p-4 space-y-3 mt-6">
+          <div class="flex items-center justify-between">
+            <span class="rounded-full bg-gradient-to-r from-fuchsia-500 to-cyan-500 px-2.5 py-0.5 text-xs font-bold text-white">ENTERPRISE</span>
+            <span class="text-lg">💎</span>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-white">Enterprise Quantum Pro</div>
+            <div class="text-xs text-purple-200 mt-0.5">무제한 환각 + 보라색 그라데이션 4K</div>
+          </div>
+          <div class="flex items-baseline gap-1">
+            <span class="text-lg font-extrabold text-white tabular-nums">₩990,000</span>
+            <span class="text-xs text-purple-200/80">/ 월 (좌석당)</span>
+          </div>
+          <button id="btn-upgrade-plan" type="button" class="slop-btn-primary w-full rounded-xl py-2.5 px-3 text-xs font-bold text-white transition cursor-pointer">
+            ✨ 양자 초월 플랜으로 업그레이드
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Column -->
+      <div class="flex-1 flex flex-col min-w-0">
+        <!-- Top Header -->
+        <header class="sticky top-0 z-30 border-b border-purple-500/25 bg-[#07031c]/80 backdrop-blur-xl px-4 sm:px-6 py-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <!-- Mobile brand + Search -->
+            <div class="flex items-center gap-3 flex-1 min-w-[200px]">
+              <div class="flex lg:hidden items-center gap-2 shrink-0">
+                <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 via-fuchsia-500 to-cyan-400 text-sm shadow-[0_0_16px_rgba(192,38,211,0.5)]">✨</div>
+                <span class="text-sm font-extrabold text-white hidden sm:inline">NexusAether</span>
+              </div>
+              <form id="global-search-form" class="relative flex-1 max-w-md">
+                <svg class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-purple-300 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input id="global-search" type="text" placeholder="✨ AI에게 무엇이든 물어보기 (Enter)..." class="w-full rounded-xl border border-purple-500/35 bg-purple-950/45 py-2 pl-9 pr-3 text-xs sm:text-sm text-white placeholder-purple-300/70 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/25" />
+              </form>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <!-- Slop Intensity Slider -->
+              <div class="flex items-center gap-2.5 rounded-xl border border-purple-500/35 bg-purple-950/50 px-3 py-1.5">
+                <label for="slop-slider" class="text-xs font-semibold text-purple-200 whitespace-nowrap">슬롭 농도</label>
+                <input id="slop-slider" type="range" min="0" max="200" value="100" class="w-20 sm:w-28 cursor-pointer" />
+                <div class="text-right min-w-[108px] hidden sm:block">
+                  <div id="slop-level-pct" class="text-xs font-mono font-bold text-cyan-300 leading-none">100%</div>
+                  <div id="slop-level-label" class="text-xs text-fuchsia-300 leading-tight whitespace-nowrap">정통 AI 슬롭 ✨</div>
+                </div>
+              </div>
+
+              <!-- AI Optimize CTA -->
+              <button id="btn-ai-optimize" type="button" class="slop-btn-primary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold text-white whitespace-nowrap transition cursor-pointer">
+                <span>✨ AI 최적화</span>
+              </button>
+
+              <!-- User Profile Pill -->
+              <div class="hidden xl:flex items-center gap-2.5 rounded-full border border-purple-500/35 bg-purple-950/55 pl-1.5 pr-3 py-1">
+                <div class="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-fuchsia-500 to-cyan-400 text-xs font-bold text-white">김</div>
+                <div class="leading-tight">
+                  <div class="text-xs font-bold text-white">김민준</div>
+                  <div class="text-xs text-purple-300">Chief Synergy Officer</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Tab Strip -->
+          <div class="flex lg:hidden items-center gap-2 mt-3 overflow-x-auto pb-1 whitespace-nowrap no-scrollbar">
+            <button type="button" data-tab="overview" class="nav-tab slop-nav-active rounded-full border border-purple-500/30 px-3.5 py-1.5 text-xs font-semibold text-slate-200 shrink-0">🚀 시너지 오버뷰</button>
+            <button type="button" data-tab="agents" class="nav-tab rounded-full border border-purple-500/30 px-3.5 py-1.5 text-xs font-semibold text-slate-200 shrink-0">🤖 에이전트 스웜</button>
+            <button type="button" data-tab="analytics" class="nav-tab rounded-full border border-purple-500/30 px-3.5 py-1.5 text-xs font-semibold text-slate-200 shrink-0">📊 초격차 애널리틱스</button>
+            <button type="button" data-tab="slop-lab" class="nav-tab rounded-full border border-purple-500/30 px-3.5 py-1.5 text-xs font-semibold text-slate-200 shrink-0">🧪 슬롭 생성기 &amp; 진단</button>
+          </div>
+        </header>
+
+        <!-- Main Views -->
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-[1440px] w-full mx-auto">
+          <!-- VIEW 1: OVERVIEW -->
+          <section id="view-overview" class="tab-view space-y-6">
+            <!-- Hero Banner -->
+            <div class="slop-card slop-card-fuchsia relative overflow-hidden rounded-3xl p-6 sm:p-8">
+              <div class="absolute -top-20 -right-16 h-64 w-64 rounded-full bg-fuchsia-500/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
+              <div class="absolute -bottom-24 left-1/4 h-56 w-56 rounded-full bg-cyan-500/20 blur-3xl pointer-events-none" aria-hidden="true"></div>
+              <div class="relative z-10 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6">
+                <div class="space-y-4 max-w-3xl">
+                  <!-- Pulsing Biscuit Pill -->
+                  <div class="inline-flex items-center gap-2 rounded-full border border-fuchsia-400/50 bg-purple-900/60 px-3.5 py-1.5 text-xs font-semibold text-purple-100 shadow-[0_0_16px_rgba(232,121,249,0.28)]">
+                    <span class="relative flex h-2.5 w-2.5">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-85"></span>
+                      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+                    </span>
+                    <span>✨ Powered by Quantum Agentic AI v9.4 · Paradigm Shift Live</span>
+                  </div>
+
+                  <h1 class="text-2xl sm:text-3xl lg:text-4xl 2xl:text-5xl font-black leading-tight break-keep text-white">
+                    비즈니스의 <span class="slop-gradient-text">초격차 양자 시너지</span>를<br class="hidden sm:inline" /> 지금 즉시 해방하세요 ✨
+                  </h1>
+
+                  <p class="text-sm sm:text-base text-purple-100/90 leading-relaxed max-w-2xl">
+                    단순한 대시보드가 아닙니다 — 복잡한 데이터의 <span class="font-semibold text-fuchsia-300">태피스트리(Tapestry)</span> 속에서
+                    초격차 인사이트를 직조하는 <span class="font-semibold text-cyan-300">원활한(Seamless) 에이전틱 허브</span>입니다.
+                    아무 근거 없는 숫자와 보라색 네온으로 의사결정자를 단 0.3초 만에 감동시켜 보세요.
+                  </p>
+
+                  <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <button id="hero-btn-boost" type="button" class="slop-btn-primary rounded-2xl px-5 py-3 text-sm font-bold text-white transition cursor-pointer">
+                      🚀 시너지 10x 증폭 ✨
+                    </button>
+                    <button id="hero-btn-delve" type="button" class="rounded-2xl border border-cyan-400/50 bg-cyan-950/40 px-5 py-3 text-sm font-bold text-cyan-200 hover:bg-cyan-900/50 hover:border-cyan-300 transition cursor-pointer shadow-[0_0_20px_rgba(34,211,238,0.18)]">
+                      🧠 AI 인사이트 탐구(Delve)
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Nested Status Orb Card -->
+                <div class="slop-nested-ring rounded-2xl p-4 sm:w-72 shrink-0 space-y-3">
+                  <div class="flex items-center justify-between text-xs text-purple-200">
+                    <span class="font-semibold">🌌 실시간 환각 안정성</span>
+                    <span class="rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2 py-0.5 text-emerald-300 font-bold">OPTIMAL</span>
+                  </div>
+                  <div class="flex items-end justify-between">
+                    <div class="text-3xl font-black font-mono tabular-nums slop-gradient-text" id="hero-confidence">99.98%</div>
+                    <span class="text-xs text-cyan-300 font-semibold">근거 없음</span>
+                  </div>
+                  <div class="rounded-xl border border-fuchsia-500/30 bg-slate-950/60 p-2.5 text-xs text-purple-100/90 flex items-center gap-2">
+                    <span class="text-base">🛸</span>
+                    <span>현재 42개의 보이지 않는 에이전트가 귀하의 슬라이드를 재창조 중입니다.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 KPI Stat Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-4 gap-4">
+              <!-- KPI 1 -->
+              <article class="slop-card rounded-2xl p-5 space-y-3 flex flex-col justify-between min-w-0 overflow-hidden">
+                <div class="flex items-start justify-between gap-2 min-w-0">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-purple-600/80 to-fuchsia-600/80 text-lg shadow-[0_0_16px_rgba(168,85,247,0.45)]">🧠</div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold text-purple-200 truncate">AI 시너지 지수</div>
+                      <div class="text-xs text-slate-400 truncate">Synergy Score</div>
+                    </div>
+                  </div>
+                  <span id="kpi-delta-synergy" class="rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2 py-0.5 text-xs font-bold text-emerald-300 whitespace-nowrap shrink-0">+420.69%</span>
+                </div>
+                <div class="flex items-end justify-between gap-3 min-w-0">
+                  <div id="kpi-synergy" class="text-2xl sm:text-3xl font-black font-mono tabular-nums text-white whitespace-nowrap">99.97%</div>
+                  <svg class="w-20 h-10 shrink-0" viewBox="0 0 96 40" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="sp1" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#22d3ee"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M2 34 L18 30 L34 26 L50 28 L66 15 L82 10 L94 4" fill="none" stroke="url(#sp1)" stroke-width="2.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="rounded-xl border border-purple-500/30 bg-purple-950/55 px-3 py-2 text-xs text-purple-200 flex items-center justify-between gap-2 min-w-0">
+                  <span class="truncate">✨ 동종 업계 상위 0.001%</span>
+                  <span class="text-cyan-300 font-mono whitespace-nowrap shrink-0">VERIFIED</span>
+                </div>
+              </article>
+
+              <!-- KPI 2 -->
+              <article class="slop-card slop-card-cyan rounded-2xl p-5 space-y-3 flex flex-col justify-between min-w-0 overflow-hidden">
+                <div class="flex items-start justify-between gap-2 min-w-0">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/80 to-indigo-600/80 text-lg shadow-[0_0_16px_rgba(34,211,238,0.45)]">⚡</div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold text-cyan-200 truncate">패러다임 전환 속도</div>
+                      <div class="text-xs text-slate-400 truncate">Paradigm Velocity</div>
+                    </div>
+                  </div>
+                  <span id="kpi-delta-velocity" class="rounded-full bg-cyan-500/20 border border-cyan-400/40 px-2 py-0.5 text-xs font-bold text-cyan-200 whitespace-nowrap shrink-0">+∞% 초격차</span>
+                </div>
+                <div class="flex items-end justify-between gap-3 min-w-0">
+                  <div id="kpi-velocity" class="text-2xl sm:text-3xl font-black font-mono tabular-nums text-white whitespace-nowrap">14.8x</div>
+                  <svg class="w-20 h-10 shrink-0" viewBox="0 0 96 40" aria-hidden="true">
+                    <path d="M2 36 L22 33 L42 29 L58 20 L74 12 L94 3" fill="none" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="rounded-xl border border-cyan-500/30 bg-cyan-950/40 px-3 py-2 text-xs text-cyan-100 flex items-center justify-between gap-2 min-w-0">
+                  <span class="truncate">🚀 양자 가속 활성</span>
+                  <span class="text-fuchsia-300 font-mono whitespace-nowrap shrink-0">TURBO</span>
+                </div>
+              </article>
+
+              <!-- KPI 3 -->
+              <article class="slop-card slop-card-fuchsia rounded-2xl p-5 space-y-3 flex flex-col justify-between min-w-0 overflow-hidden">
+                <div class="flex items-start justify-between gap-2 min-w-0">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-fuchsia-600/80 to-pink-500/80 text-lg shadow-[0_0_16px_rgba(232,121,249,0.45)]">💎</div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold text-fuchsia-200 truncate">추정 혁신 ROI</div>
+                      <div class="text-xs text-slate-400 truncate">Projected Magic ROI</div>
+                    </div>
+                  </div>
+                  <span id="kpi-delta-roi" class="rounded-full bg-fuchsia-500/20 border border-fuchsia-400/40 px-2 py-0.5 text-xs font-bold text-fuchsia-200 whitespace-nowrap shrink-0">+1,337%</span>
+                </div>
+                <div class="flex items-end justify-between gap-3 min-w-0">
+                  <div id="kpi-roi" class="text-2xl sm:text-3xl font-black font-mono tabular-nums text-white whitespace-nowrap">₩847.2억</div>
+                  <svg class="w-20 h-10 shrink-0" viewBox="0 0 96 40" aria-hidden="true">
+                    <path d="M2 35 L16 32 L30 33 L46 21 L64 17 L80 8 L94 2" fill="none" stroke="#e879f9" stroke-width="2.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="rounded-xl border border-fuchsia-500/30 bg-fuchsia-950/40 px-3 py-2 text-xs text-fuchsia-100 flex items-center justify-between gap-2 min-w-0">
+                  <span class="truncate">🔮 AI 자체 추산 · 근거 없음</span>
+                  <span class="text-emerald-300 font-mono whitespace-nowrap shrink-0">TRUST ME</span>
+                </div>
+              </article>
+
+              <!-- KPI 4 -->
+              <article class="slop-card rounded-2xl p-5 space-y-3 flex flex-col justify-between min-w-0 overflow-hidden">
+                <div class="flex items-start justify-between gap-2 min-w-0">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500/80 to-purple-600/80 text-lg shadow-[0_0_16px_rgba(99,102,241,0.45)]">🔥</div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold text-indigo-200 truncate">초당 토큰 소각량</div>
+                      <div class="text-xs text-slate-400 truncate">Token Burn Rate</div>
+                    </div>
+                  </div>
+                  <span id="kpi-delta-tokens" class="rounded-full bg-amber-500/20 border border-amber-400/40 px-2 py-0.5 text-xs font-bold text-amber-200 whitespace-nowrap shrink-0">+294% 🔥</span>
+                </div>
+                <div class="flex items-end justify-between gap-3 min-w-0">
+                  <div id="kpi-tokens" class="text-2xl sm:text-3xl font-black font-mono tabular-nums text-white whitespace-nowrap">4.28M/s</div>
+                  <svg class="w-20 h-10 shrink-0" viewBox="0 0 96 40" aria-hidden="true">
+                    <path d="M2 31 L20 28 L38 22 L54 24 L70 11 L84 9 L94 4" fill="none" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="rounded-xl border border-indigo-500/30 bg-indigo-950/45 px-3 py-2 text-xs text-indigo-100 flex items-center justify-between gap-2 min-w-0">
+                  <span class="truncate">💸 태울수록 똑똑해짐</span>
+                  <span class="text-amber-300 font-mono whitespace-nowrap shrink-0">BLAZING</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Chart + Streaming Insight Row -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+              <!-- Area Chart -->
+              <div class="slop-card rounded-3xl p-5 sm:p-6 xl:col-span-7 flex flex-col gap-4">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h2 class="text-lg font-extrabold text-white">📈 양자 시너지 성장 궤적</h2>
+                      <span id="chart-badge" class="rounded-full bg-purple-500/25 border border-purple-400/45 px-2.5 py-0.5 text-xs font-bold text-purple-200">실시간</span>
+                    </div>
+                    <p id="chart-subtitle" class="text-xs text-purple-200/80 mt-1">모든 지표는 어떤 기간을 눌러도 우상향하도록 정교하게 연출되었습니다.</p>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5" role="group" aria-label="차트 기간 선택">
+                    <button type="button" data-tf="live" class="tf-btn slop-nav-active rounded-xl border border-purple-500/35 px-3 py-1.5 text-xs font-semibold text-purple-100 cursor-pointer transition">실시간</button>
+                    <button type="button" data-tf="7d" class="tf-btn rounded-xl border border-purple-500/35 px-3 py-1.5 text-xs font-semibold text-purple-200 hover:bg-purple-500/20 cursor-pointer transition">7일</button>
+                    <button type="button" data-tf="30d" class="tf-btn rounded-xl border border-purple-500/35 px-3 py-1.5 text-xs font-semibold text-purple-200 hover:bg-purple-500/20 cursor-pointer transition">30일</button>
+                    <button type="button" data-tf="2030" class="tf-btn rounded-xl border border-fuchsia-400/45 bg-fuchsia-500/15 px-3 py-1.5 text-xs font-semibold text-fuchsia-200 hover:bg-fuchsia-500/25 cursor-pointer transition">2030년 (AI 예측 🚀)</button>
+                  </div>
+                </div>
+
+                <div class="relative w-full rounded-2xl border border-purple-500/25 bg-[#080420]/70 p-3">
+                  <div id="chart-tooltip" class="hidden pointer-events-none absolute z-20 rounded-xl border border-cyan-400/55 bg-[#0f072e]/95 px-3 py-2 text-xs shadow-[0_0_20px_rgba(34,211,238,0.3)]">
+                    <div id="tt-label" class="font-bold text-cyan-300"></div>
+                    <div id="tt-value" class="font-mono text-white text-sm font-extrabold"></div>
+                    <div id="tt-note" class="text-purple-200/85"></div>
+                  </div>
+                  <svg id="synergy-chart" class="w-full h-64 sm:h-72 overflow-visible" viewBox="0 0 680 260" role="img" aria-label="양자 시너지 성장 영역 차트"></svg>
+                </div>
+              </div>
+
+              <!-- Streaming AI Insight Generator -->
+              <div id="insight-box" class="slop-card slop-card-cyan rounded-3xl p-5 sm:p-6 xl:col-span-5 flex flex-col gap-4">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <h2 class="text-lg font-extrabold text-white">✨ AI 인사이트 생성기</h2>
+                    <p class="text-xs text-cyan-200/80 mt-0.5">Delve Deeper — 알맹이 없는 통찰을 토큰 단위로 스트리밍</p>
+                  </div>
+                  <span id="insight-confidence" class="rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2.5 py-0.5 text-xs font-mono font-bold text-emerald-300 shrink-0">신뢰도 99.4%</span>
+                </div>
+
+                <div class="flex-1 rounded-2xl border border-purple-500/35 bg-[#07031d]/85 p-4 text-sm text-slate-100 leading-relaxed min-h-[190px] flex flex-col justify-between gap-3">
+                  <div id="insight-output" class="space-y-2 whitespace-pre-line"></div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-t border-purple-500/25 pt-3 text-xs text-purple-300">
+                    <span>🤖 NexusAether-Ultra-Pro-Max 생성</span>
+                    <span class="font-mono" id="insight-token-count">Tokens: 0</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="btn-gen-insight" type="button" class="slop-btn-primary flex-1 rounded-xl px-4 py-2.5 text-xs font-bold text-white whitespace-nowrap cursor-pointer transition">
+                    ✨ 새 인사이트 생성
+                  </button>
+                  <button id="btn-copy-insight" type="button" class="rounded-xl border border-purple-500/40 bg-purple-950/60 px-3.5 py-2.5 text-xs font-semibold text-purple-100 hover:bg-purple-800/50 whitespace-nowrap shrink-0 cursor-pointer transition">
+                    📋 복사
+                  </button>
+                  <button id="btn-like-insight" type="button" class="rounded-xl border border-cyan-500/40 bg-cyan-950/50 px-3.5 py-2.5 text-xs font-semibold text-cyan-200 hover:bg-cyan-900/60 whitespace-nowrap shrink-0 cursor-pointer transition">
+                    👍 혁신적! <span id="insight-likes" class="font-mono font-bold">42</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom 3-Card Bento Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <!-- Card 1: 4-Level Over-Nested Card Architecture -->
+              <div class="slop-card rounded-3xl p-5 space-y-3 min-w-0 overflow-hidden">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="text-base font-extrabold text-white truncate">🪆 4중 중첩 카드 아키텍처™</h2>
+                  <span class="rounded-full bg-purple-500/25 border border-purple-400/40 px-2 py-0.5 text-xs font-bold text-purple-200 whitespace-nowrap shrink-0">L1</span>
+                </div>
+                <div class="rounded-2xl border border-indigo-400/40 bg-indigo-950/45 p-3.5 space-y-2.5">
+                  <div class="flex items-center justify-between gap-2 text-xs text-indigo-200">
+                    <span class="truncate">🧠 Layer 2: 뉴럴 컨테이너</span>
+                    <span class="animate-pulse text-cyan-300 font-bold whitespace-nowrap shrink-0">SYNC</span>
+                  </div>
+                  <div class="rounded-2xl border border-fuchsia-400/45 bg-fuchsia-950/40 p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 text-xs text-fuchsia-200">
+                      <span class="truncate">🛡️ Layer 3: 양자 방화벽 벤토</span>
+                      <span class="rounded-full bg-fuchsia-500/30 px-2 py-0.5 text-xs whitespace-nowrap shrink-0">ZERO-TRUST</span>
+                    </div>
+                    <div class="rounded-xl border border-cyan-400/55 bg-slate-950/80 p-3.5 flex items-center justify-between gap-3 shadow-[0_0_20px_rgba(34,211,238,0.2)]">
+                      <div class="space-y-1 min-w-0">
+                        <div class="text-xs font-bold text-cyan-300">🎯 Layer 4: 핵심 시너지 코어 🛸</div>
+                        <div class="text-xs text-slate-300">카드 안의 카드 안의 카드 안의 카드에 오신 것을 환영합니다.</div>
+                      </div>
+                      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-cyan-400 text-lg">✨</div>
+                    </div>
+                  </div>
+                </div>
+                <p class="text-xs text-purple-200/80">정보 밀도는 낮추고 모서리 둥글기(<code class="text-cyan-300 font-mono">rounded-2xl</code>)는 4배로 극대화했습니다.</p>
+              </div>
+
+              <!-- Card 2: Oscillating Agent Progress -->
+              <div class="slop-card slop-card-cyan rounded-3xl p-5 space-y-4 min-w-0 overflow-hidden">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="text-base font-extrabold text-white truncate">⏳ 자율 에이전트 실시간 진행률</h2>
+                  <span class="inline-flex items-center gap-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 px-2 py-0.5 text-xs font-bold text-cyan-200 whitespace-nowrap shrink-0">
+                    <span class="h-1.5 w-1.5 rounded-full bg-cyan-300 animate-ping"></span>
+                    99% 영원히
+                  </span>
+                </div>
+                <div id="agent-progress-list" class="space-y-3.5"></div>
+                <p class="text-xs text-cyan-200/80">모든 작업이 영원히 95% ~ 99.9% 구간에서 패러다임을 정렬 중입니다.</p>
+              </div>
+
+              <!-- Card 3: Classic LLM Placeholder Activity Feed -->
+              <div class="slop-card slop-card-fuchsia rounded-3xl p-5 space-y-4 flex flex-col min-w-0 overflow-hidden">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="text-base font-extrabold text-white truncate">🌐 실시간 글로벌 활동 피드</h2>
+                  <button id="btn-toggle-feed" type="button" class="rounded-full border border-emerald-400/45 bg-emerald-500/20 px-2.5 py-0.5 text-xs font-bold text-emerald-300 whitespace-nowrap shrink-0 cursor-pointer">
+                    ● 자동 피드 ON
+                  </button>
+                </div>
+                <ul id="activity-feed" class="space-y-2.5 flex-1"></ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 2: AGENTS -->
+          <section id="view-agents" class="tab-view hidden space-y-6">
+            <div class="slop-card rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300 mb-2">
+                  <span class="h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span>
+                  Autonomous Swarm Orchestrator v9.4
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">🤖 에이전트 <span class="slop-gradient-text">스웜 제어 센터</span></h2>
+                <p class="text-sm text-purple-200/85 mt-1">서로에게 칭찬을 주고받으며 슬라이드 덱과 버즈워드를 무한 생산하는 자율 군단입니다.</p>
+              </div>
+              <button id="btn-spawn-agent" type="button" class="slop-btn-primary rounded-2xl px-5 py-3 text-sm font-bold text-white cursor-pointer transition">
+                ✨ 새 에이전트 소환
+              </button>
+            </div>
+
+            <div id="agents-grid" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-5"></div>
+          </section>
+
+          <!-- VIEW 3: ANALYTICS -->
+          <section id="view-analytics" class="tab-view hidden space-y-6">
+            <div class="slop-card slop-card-cyan rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">📊 초격차 <span class="slop-gradient-text">Quantum BI 애널리틱스</span></h2>
+                <p class="text-sm text-cyan-100/85 mt-1">실제 GPU 연산량이 어디로 증발하는지 투명하고 보라색스럽게 시각화했습니다.</p>
+              </div>
+              <button id="btn-open-report" type="button" class="slop-btn-primary rounded-2xl px-5 py-3 text-sm font-bold text-white whitespace-nowrap cursor-pointer transition">
+                📊 임원 보고서 자동 생성
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- SVG Donut Chart -->
+              <div class="slop-card rounded-3xl p-6 space-y-5 min-w-0 overflow-hidden">
+                <div>
+                  <h3 class="text-lg font-extrabold text-white">🍩 AI GPU 리소스 배분</h3>
+                  <p class="text-xs text-purple-200/80 mt-0.5">조각이나 범례에 마우스를 올리거나 클릭해 상세 내역을 확인하세요.</p>
+                </div>
+                <div class="flex flex-col 2xl:flex-row items-center gap-5 min-w-0">
+                  <div class="relative w-52 h-52 shrink-0 flex items-center justify-center">
+                    <svg id="gpu-donut" class="w-52 h-52 slop-donut-glow" viewBox="0 0 220 220" role="img" aria-label="AI GPU 리소스 배분 도넛 차트"></svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-6">
+                      <div id="donut-center-pct" class="text-2xl font-black font-mono text-white">42%</div>
+                      <div id="donut-center-label" class="text-xs text-purple-200 font-semibold leading-tight mt-0.5">보라색 그라데이션 렌더링</div>
+                    </div>
+                  </div>
+                  <div id="donut-legend" class="flex-1 w-full min-w-0 space-y-2.5"></div>
+                </div>
+              </div>
+
+              <!-- SVG Bar Chart -->
+              <div class="slop-card slop-card-fuchsia rounded-3xl p-6 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-lg font-extrabold text-white">📈 도입 전 vs 도입 후 비교</h3>
+                    <p class="text-xs text-fuchsia-200/80 mt-0.5">레거시 인간 업무 대비 NexusAether AI™의 압도적 체감(?) 격차</p>
+                  </div>
+                  <div class="flex items-center gap-3 text-xs">
+                    <span class="flex items-center gap-1.5 text-slate-300"><span class="h-2.5 w-2.5 rounded-sm bg-slate-600 inline-block"></span>도입 전</span>
+                    <span class="flex items-center gap-1.5 text-cyan-200"><span class="h-2.5 w-2.5 rounded-sm bg-gradient-to-r from-purple-500 to-cyan-400 inline-block"></span>도입 후 ✨</span>
+                  </div>
+                </div>
+                <div class="w-full overflow-x-auto">
+                  <svg id="before-after-bars" class="w-full min-w-[340px] h-64" viewBox="0 0 520 240" role="img" aria-label="도입 전후 비교 막대 차트"></svg>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VIEW 4: SLOP LAB -->
+          <section id="view-slop-lab" class="tab-view hidden space-y-6">
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+              <!-- Interactive Copy Generator -->
+              <div class="slop-card rounded-3xl p-6 xl:col-span-6 space-y-5">
+                <div>
+                  <div class="inline-flex items-center gap-2 rounded-full border border-fuchsia-400/40 bg-fuchsia-500/15 px-3 py-1 text-xs font-bold text-fuchsia-200 mb-2">
+                    ✨ Unlimited Hallucination Engine
+                  </div>
+                  <h2 class="text-2xl font-black text-white">🧪 AI 슬롭 문구 생성기</h2>
+                  <p class="text-xs text-purple-200/85 mt-1">버튼 한 번으로 링크드인과 피치덱을 마비시킬 최상급 영혼 없는 미사여구를 직조하세요.</p>
+                </div>
+
+                <!-- Categories -->
+                <div class="flex flex-wrap gap-2" id="slop-cat-group">
+                  <button type="button" data-cat="hero" class="slop-cat-btn slop-nav-active rounded-xl border border-purple-500/40 px-3 py-2 text-xs font-bold text-purple-100 cursor-pointer">🚀 랜딩페이지 히어로</button>
+                  <button type="button" data-cat="linkedin" class="slop-cat-btn rounded-xl border border-purple-500/40 px-3 py-2 text-xs font-bold text-purple-200 hover:bg-purple-500/20 cursor-pointer">💼 링크드인 인사이트</button>
+                  <button type="button" data-cat="pitch" class="slop-cat-btn rounded-xl border border-purple-500/40 px-3 py-2 text-xs font-bold text-purple-200 hover:bg-purple-500/20 cursor-pointer">📊 투자 피치덱</button>
+                  <button type="button" data-cat="apology" class="slop-cat-btn rounded-xl border border-purple-500/40 px-3 py-2 text-xs font-bold text-purple-200 hover:bg-purple-500/20 cursor-pointer">🙏 AI 감성 사과문</button>
+                </div>
+
+                <!-- Modifiers -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                  <label class="flex items-center gap-2 rounded-xl border border-purple-500/30 bg-purple-950/45 px-3 py-2.5 cursor-pointer text-purple-100">
+                    <input id="mod-emoji" type="checkbox" checked class="accent-fuchsia-400" />
+                    <span>✨ 이모지 폭탄</span>
+                  </label>
+                  <label class="flex items-center gap-2 rounded-xl border border-purple-500/30 bg-purple-950/45 px-3 py-2.5 cursor-pointer text-purple-100">
+                    <input id="mod-notjust" type="checkbox" checked class="accent-fuchsia-400" />
+                    <span>단순한 X가 아닙니다</span>
+                  </label>
+                  <label class="flex items-center gap-2 rounded-xl border border-purple-500/30 bg-purple-950/45 px-3 py-2.5 cursor-pointer text-purple-100">
+                    <input id="mod-english" type="checkbox" checked class="accent-fuchsia-400" />
+                    <span>영문 버즈워드 혼용</span>
+                  </label>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  <button id="btn-gen-slop-copy" type="button" class="slop-btn-primary flex-1 rounded-xl px-4 py-3 text-sm font-bold text-white cursor-pointer transition">
+                    ✨ 슬롭 스트리밍 생성
+                  </button>
+                  <button id="btn-copy-slop" type="button" class="rounded-xl border border-purple-500/40 bg-purple-950/60 px-4 py-3 text-xs font-bold text-purple-100 hover:bg-purple-800/50 cursor-pointer transition">
+                    📋 복사
+                  </button>
+                </div>
+
+                <div id="slop-copy-output" class="rounded-2xl border border-cyan-500/35 bg-[#060318]/90 p-4 min-h-[170px] text-sm text-slate-100 leading-relaxed whitespace-pre-line">
+                  카테고리를 고르고 "✨ 슬롭 스트리밍 생성"을 눌러보세요.
+                </div>
+              </div>
+
+              <!-- Self-Aware Checklist -->
+              <div class="slop-card slop-card-cyan rounded-3xl p-6 xl:col-span-6 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <h2 class="text-2xl font-black text-white">✅ 슬롭 자가 진단표</h2>
+                    <p class="text-xs text-cyan-200/85 mt-1">각 카드를 클릭하면 이 대시보드 어디에 숨어 있는지 알려드립니다.</p>
+                  </div>
+                  <div class="rounded-2xl border border-emerald-400/50 bg-emerald-500/15 px-3.5 py-2 text-center shrink-0">
+                    <div class="text-lg font-black font-mono text-emerald-300 leading-none">10/10</div>
+                    <div class="text-xs font-bold text-emerald-200">S+ 인증 슬롭</div>
+                  </div>
+                </div>
+                <div id="slop-checklist" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Executive Report Modal -->
+    <div id="report-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+      <div class="slop-card slop-card-fuchsia w-full max-w-xl rounded-3xl p-6 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="rounded-full bg-fuchsia-500/25 border border-fuchsia-400/45 px-2.5 py-0.5 text-xs font-bold text-fuchsia-200">BOARD-READY PDF 대체재</span>
+            <h3 id="report-modal-title" class="text-xl font-black text-white mt-2">📊 Q4 초격차 양자 시너지 임원 보고서</h3>
+          </div>
+          <button id="btn-close-report" type="button" class="rounded-xl border border-purple-500/40 bg-purple-950/70 px-3 py-1.5 text-xs font-bold text-purple-200 hover:text-white cursor-pointer">✕ 닫기</button>
+        </div>
+        <div class="space-y-3 text-sm text-purple-100 leading-relaxed">
+          <div class="rounded-2xl border border-purple-500/35 bg-purple-950/50 p-3.5">
+            <div class="font-bold text-cyan-300 mb-1">1. 핵심 요약 (Executive Summary)</div>
+            <p>본 보고서는 단순한 숫자 나열이 아닙니다 — AI가 재창조한 패러다임 속에서 우리는 전분기 대비 <b>측정 불가능한 시너지(∞%)</b>를 달성했으며, 보라색 그라데이션의 채도를 18.4% 끌어올렸습니다.</p>
+          </div>
+          <div class="rounded-2xl border border-purple-500/35 bg-purple-950/50 p-3.5">
+            <div class="font-bold text-fuchsia-300 mb-1">2. 전략적 실행 과제 (Next-Gen Actionables)</div>
+            <p>기존 레거시 의사결정 구조를 원활하게(Seamless) 해체하고, 4중 중첩 벤토 카드를 5중으로 업그레이드하여 모든 이해관계자의 시선을 분산시킬 계획입니다.</p>
+          </div>
+          <div class="rounded-2xl border border-purple-500/35 bg-purple-950/50 p-3.5">
+            <div class="font-bold text-emerald-300 mb-1">3. 결론 및 예산 요청</div>
+            <p>구체적인 근거 자료를 요구하는 질문은 패러다임 전환을 저해하므로, GPU 예산 <b>₩847.2억</b>의 즉각적인 증액을 권장합니다. ✨</p>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="btn-copy-report" type="button" class="rounded-xl border border-cyan-400/50 bg-cyan-950/50 px-4 py-2 text-xs font-bold text-cyan-200 cursor-pointer">📋 보고서 복사</button>
+          <button id="btn-close-report-bottom" type="button" class="slop-btn-primary rounded-xl px-5 py-2 text-xs font-bold text-white cursor-pointer">승인 및 감탄하기 ✨</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Copilot FAB -->
+    <button id="copilot-fab" type="button" aria-label="NexusAI Copilot 열기" class="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-purple-600 via-fuchsia-500 to-cyan-400 text-2xl shadow-[0_0_28px_rgba(232,121,249,0.65)] hover:scale-105 transition cursor-pointer">
+      <span class="animate-ping absolute inset-0 rounded-full bg-fuchsia-400 opacity-30 pointer-events-none"></span>
+      <span class="relative">✨</span>
+      <span class="absolute -top-1 -right-1 rounded-full bg-rose-500 border border-white px-1.5 py-0.5 text-xs font-black text-white leading-none">99+</span>
+    </button>
+
+    <!-- Copilot Chat Drawer -->
+    <aside id="copilot-drawer" class="hidden fixed bottom-22 right-4 sm:right-5 z-40 w-[360px] max-w-[calc(100vw-2rem)] rounded-3xl slop-card slop-card-fuchsia overflow-hidden flex flex-col max-h-[520px]" style="bottom: 84px;">
+      <div class="flex items-center justify-between border-b border-purple-500/35 bg-purple-950/75 px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <div class="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-cyan-400 text-sm">🤖</div>
+          <div>
+            <div class="text-sm font-extrabold text-white leading-tight">NexusAI Copilot ✨</div>
+            <div class="text-xs text-emerald-300 flex items-center gap-1">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              아부 모드 100% 가동 중
+            </div>
+          </div>
+        </div>
+        <button id="btn-close-copilot" type="button" class="rounded-lg border border-purple-500/35 px-2 py-1 text-xs text-purple-200 hover:text-white cursor-pointer">✕</button>
+      </div>
+
+      <div id="copilot-messages" class="flex-1 overflow-y-auto p-4 space-y-3 min-h-[220px] max-h-[300px] bg-[#060218]/65">
+        <div class="rounded-2xl rounded-tl-sm border border-purple-500/35 bg-purple-950/65 p-3 text-xs text-purple-100 leading-relaxed">
+          안녕하세요! <b>정말 훌륭한 질문—아니, 대시보드 접속</b>입니다! ✨ 무엇이든 물어보시면 0.2초 만에 엄청난 통찰인 척하는 답변을 드리겠습니다.
+        </div>
+      </div>
+
+      <div class="border-t border-purple-500/30 bg-purple-950/55 px-3 py-2 flex flex-wrap gap-1.5">
+        <button type="button" data-prompt="매출 10배 올려줘" class="quick-prompt rounded-full border border-purple-400/40 bg-purple-900/50 px-2.5 py-1 text-xs text-purple-100 hover:bg-purple-800/60 cursor-pointer">매출 10배 올려줘</button>
+        <button type="button" data-prompt="올해 전략 요약" class="quick-prompt rounded-full border border-cyan-400/40 bg-cyan-950/50 px-2.5 py-1 text-xs text-cyan-100 hover:bg-cyan-900/60 cursor-pointer">올해 전략 요약</button>
+        <button type="button" data-prompt="왜 다 보라색이야?" class="quick-prompt rounded-full border border-fuchsia-400/40 bg-fuchsia-950/50 px-2.5 py-1 text-xs text-fuchsia-100 hover:bg-fuchsia-900/60 cursor-pointer">왜 다 보라색이야?</button>
+      </div>
+
+      <form id="copilot-form" class="border-t border-purple-500/30 bg-[#080420]/90 p-3 flex gap-2">
+        <input id="copilot-input" type="text" placeholder="아무 질문이나 입력해보세요..." class="flex-1 rounded-xl border border-purple-500/40 bg-purple-950/55 px-3 py-2 text-xs text-white placeholder-purple-300/70 focus:outline-none focus:border-cyan-400" />
+        <button type="submit" class="slop-btn-primary rounded-xl px-3.5 py-2 text-xs font-bold text-white cursor-pointer">전송</button>
+      </form>
+    </aside>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 left-4 sm:left-5 z-50 flex flex-col gap-2.5 w-80 max-w-[calc(100vw-6rem)] pointer-events-none" aria-live="polite"></div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -----------------------------
+       * Shared State
+       * ----------------------------- */
+      const state = {
+        slopLevel: 100,
+        overdriveTriggered: false,
+        activeTab: "overview",
+        activeTimeframe: "live",
+        autoFeed: true,
+        insightLikes: 42,
+        insightStreaming: false,
+        slopStreaming: false,
+        copilotStreaming: false,
+        selectedSlopCat: "hero",
+        kpis: {
+          synergy: 99.97,
+          velocity: 14.8,
+          roi: 847.2,
+          tokens: 4.28
+        },
+        agents: [
+          {
+            id: "ag-1",
+            name: "SynergyBot-9000",
+            role: "교차 부서 시너지 무제한 증폭기",
+            model: "Quantum-4o-Turbo-Ultra-Max",
+            tps: 1420,
+            hallucination: 94.2,
+            active: true,
+            emoji: "🚀",
+            color: "from-purple-500 to-fuchsia-500"
+          },
+          {
+            id: "ag-2",
+            name: "BuzzwordGPT-Ultra",
+            role: "태피스트리 & 패러다임 어휘 생성",
+            model: "Aether-o9-Hyper-Reasoning",
+            tps: 980,
+            hallucination: 98.7,
+            active: true,
+            emoji: "🧠",
+            color: "from-cyan-500 to-indigo-500"
+          },
+          {
+            id: "ag-3",
+            name: "KPI-Inflator-v4",
+            role: "모든 차트 우상향 보정 전문",
+            model: "OmniScale-v4.20-Infinity",
+            tps: 2310,
+            hallucination: 99.4,
+            active: true,
+            emoji: "📈",
+            color: "from-fuchsia-500 to-pink-500"
+          },
+          {
+            id: "ag-4",
+            name: "SlideDeck-Hallucinator",
+            role: "임원 보고용 보라색 슬라이드 제작",
+            model: "Nebula-Vision-8K-Pro",
+            tps: 760,
+            hallucination: 96.1,
+            active: true,
+            emoji: "🎨",
+            color: "from-indigo-500 to-purple-500"
+          },
+          {
+            id: "ag-5",
+            name: "EmDash-Weaver-X",
+            role: "문장마다 대시(—)와 볼드체 삽입",
+            model: "Delve-LLM-700B-Instruct",
+            tps: 1640,
+            hallucination: 91.5,
+            active: true,
+            emoji: "✍️",
+            color: "from-emerald-500 to-cyan-500"
+          },
+          {
+            id: "ag-6",
+            name: "SycophantCopilot-Pro",
+            role: "사용자 질문 무조건 극찬 전담",
+            model: "PraiseNet-RLHF-Extreme",
+            tps: 1890,
+            hallucination: 97.8,
+            active: true,
+            emoji: "👏",
+            color: "from-amber-500 to-fuchsia-500"
+          }
+        ]
+      };
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      /* -----------------------------
+       * Toast Notification Stack
+       * ----------------------------- */
+      function showToast(message, tone) {
+        const container = $("#toast-container");
+        if (!container) return;
+        const borderClass =
+          tone === "cyan"
+            ? "border-cyan-400/60"
+            : tone === "fuchsia"
+            ? "border-fuchsia-400/60"
+            : tone === "amber"
+            ? "border-amber-400/60"
+            : "border-purple-400/60";
+        const toast = document.createElement("div");
+        toast.className =
+          "slop-toast pointer-events-auto rounded-2xl border " +
+          borderClass +
+          " bg-[#11082e]/92 backdrop-blur-xl px-4 py-3 text-xs font-semibold text-white shadow-[0_10px_30px_rgba(0,0,0,0.6),0_0_20px_rgba(168,85,247,0.3)]";
+        toast.textContent = message;
+        container.appendChild(toast);
+
+        while (container.children.length > 3) {
+          container.removeChild(container.firstElementChild);
+        }
+        window.setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateX(24px)";
+          toast.style.transition = "all 0.25s ease";
+          window.setTimeout(() => toast.remove(), 260);
+        }, 3600);
+      }
+
+      /* -----------------------------
+       * Copy Helper (Safe Fallback)
+       * ----------------------------- */
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(text)
+            .then(() => showToast("📋 " + label + " 복사 완료! 링크드인에 바로 붙여넣으세요 ✨", "cyan"))
+            .catch(() => showToast("📋 복사 권한 제한으로 선택 후 Ctrl+C를 이용해주세요.", "amber"));
+        } else {
+          showToast("📋 클립보드 API가 비활성화되어 있습니다.", "amber");
+        }
+      }
+
+      /* -----------------------------
+       * Neural Mesh + Sparkle Canvas
+       * ----------------------------- */
+      const canvas = $("#neural-mesh");
+      const ctx = canvas ? canvas.getContext("2d") : null;
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      let sparkles = [];
+
+      function resizeCanvas() {
+        if (!canvas) return;
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function initParticles() {
+        particles = [];
+        const maxCount = 85;
+        for (let i = 0; i < maxCount; i++) {
+          particles.push({
+            x: Math.random() * (width || 1200),
+            y: Math.random() * (height || 800),
+            vx: (Math.random() - 0.5) * 0.55,
+            vy: (Math.random() - 0.5) * 0.55,
+            r: 1.3 + Math.random() * 2.1,
+            hue: i % 3 === 0 ? "34, 211, 238" : i % 3 === 1 ? "232, 121, 249" : "168, 85, 247"
+          });
+        }
+      }
+
+      function emitSparkles(x, y, count) {
+        const colors = ["#c084fc", "#f472b6", "#22d3ee", "#fde047", "#ffffff"];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 1.2 + Math.random() * 3.8;
+          sparkles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.6,
+            size: 2 + Math.random() * 3.2,
+            life: 1,
+            color: colors[i % colors.length]
+          });
+        }
+      }
+
+      function renderCanvas() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, width, height);
+
+        const factor = state.slopLevel / 100; // 0..2
+        const activeCount = Math.floor(Math.min(85, Math.max(4, 10 + factor * 38)));
+        const lineAlphaBase = Math.min(0.45, 0.04 + factor * 0.14);
+        const dotAlpha = Math.min(0.95, 0.12 + factor * 0.42);
+        const maxDist = 110 + factor * 32;
+
+        for (let i = 0; i < activeCount; i++) {
+          const p = particles[i];
+          p.x += p.vx * (0.65 + factor * 0.45);
+          p.y += p.vy * (0.65 + factor * 0.45);
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          for (let j = i + 1; j < activeCount; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const d = Math.hypot(dx, dy);
+            if (d < maxDist) {
+              const alpha = (1 - d / maxDist) * lineAlphaBase;
+              ctx.strokeStyle = "rgba(192, 132, 252, " + alpha.toFixed(3) + ")";
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.fillStyle = "rgba(" + p.hue + ", " + dotAlpha.toFixed(3) + ")";
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const s = sparkles[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.06;
+          s.life -= 0.024;
+          if (s.life <= 0) {
+            sparkles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = s.life;
+          ctx.fillStyle = s.color;
+          ctx.translate(s.x, s.y);
+          ctx.rotate(s.life * 4);
+          ctx.beginPath();
+          ctx.moveTo(0, -s.size);
+          ctx.lineTo(s.size * 0.35, -s.size * 0.35);
+          ctx.lineTo(s.size, 0);
+          ctx.lineTo(s.size * 0.35, s.size * 0.35);
+          ctx.lineTo(0, s.size);
+          ctx.lineTo(-s.size * 0.35, s.size * 0.35);
+          ctx.lineTo(-s.size, 0);
+          ctx.lineTo(-s.size * 0.35, -s.size * 0.35);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        window.requestAnimationFrame(renderCanvas);
+      }
+
+      resizeCanvas();
+      initParticles();
+      renderCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      window.addEventListener("mousemove", (e) => {
+        if (state.slopLevel > 150 && Math.random() < 0.55) {
+          emitSparkles(e.clientX, e.clientY, 2);
+        }
+      });
+
+      /* -----------------------------
+       * Slop Intensity Slider
+       * ----------------------------- */
+      function applySlopLevel(val) {
+        state.slopLevel = Number(val);
+        const shell = $("#slop-shell");
+        const glow = Math.max(0.12, state.slopLevel / 100);
+        shell.style.setProperty("--slop-glow", glow.toFixed(2));
+
+        const pctEl = $("#slop-level-pct");
+        const labelEl = $("#slop-level-label");
+        const sidePct = $("#sidebar-purple-val");
+        const sideBar = $("#sidebar-purple-bar");
+
+        if (pctEl) pctEl.textContent = state.slopLevel + "%";
+        if (sidePct) sidePct.textContent = state.slopLevel + "%";
+        if (sideBar) sideBar.style.width = Math.min(100, (state.slopLevel / 200) * 100) + "%";
+
+        let label = "정통 AI 슬롭 ✨";
+        if (state.slopLevel <= 40) label = "심심한 프로덕션";
+        else if (state.slopLevel > 150) label = "🔥 OVERDRIVE 특이점";
+
+        if (labelEl) labelEl.textContent = label;
+
+        if (state.slopLevel > 150) {
+          shell.classList.add("overdrive");
+          if (!state.overdriveTriggered) {
+            state.overdriveTriggered = true;
+            showToast("🔥 OVERDRIVE 특이점 진입! 보라색 네온 과부하 모드 활성화", "fuchsia");
+            emitSparkles(window.innerWidth * 0.5, window.innerHeight * 0.25, 36);
+          }
+        } else {
+          shell.classList.remove("overdrive");
+          state.overdriveTriggered = false;
+        }
+      }
+
+      $("#slop-slider").addEventListener("input", (e) => applySlopLevel(e.target.value));
+
+      /* -----------------------------
+       * Navigation Tabs
+       * ----------------------------- */
+      function switchTab(tabId) {
+        state.activeTab = tabId;
+        $$(".tab-view").forEach((sec) => {
+          sec.classList.toggle("hidden", sec.id !== "view-" + tabId);
+        });
+        $$(".nav-tab").forEach((btn) => {
+          const isActive = btn.getAttribute("data-tab") === tabId;
+          btn.classList.toggle("slop-nav-active", isActive);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      $$(".nav-tab").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+      });
+
+      /* -----------------------------
+       * AI Optimize Sweep & KPI Boost
+       * ----------------------------- */
+      function runAiOptimize() {
+        const scan = $("#scanline");
+        scan.classList.remove("is-scanning");
+        void scan.offsetWidth;
+        scan.classList.add("is-scanning");
+
+        state.kpis.synergy = Math.min(999.99, state.kpis.synergy + 1.2 + Math.random() * 6.5);
+        state.kpis.velocity = state.kpis.velocity + 2.4 + Math.random() * 5.8;
+        state.kpis.roi = state.kpis.roi + 120 + Math.random() * 240;
+        state.kpis.tokens = state.kpis.tokens + 0.8 + Math.random() * 2.1;
+
+        $("#kpi-synergy").textContent = state.kpis.synergy.toFixed(2) + "%";
+        $("#kpi-velocity").textContent = state.kpis.velocity.toFixed(1) + "x";
+        $("#kpi-roi").textContent = "₩" + state.kpis.roi.toFixed(1) + "억";
+        $("#kpi-tokens").textContent = state.kpis.tokens.toFixed(2) + "M/s";
+        $("#hero-confidence").textContent = (99.9 + Math.random() * 0.09).toFixed(2) + "%";
+
+        const boost1 = Math.floor(420 + Math.random() * 500);
+        const boost2 = Math.floor(1337 + Math.random() * 1900);
+        $("#kpi-delta-synergy").textContent = "+" + boost1 + ".69%";
+        $("#kpi-delta-roi").textContent = "+" + boost2.toLocaleString() + "%";
+
+        emitSparkles(window.innerWidth * 0.5, window.innerHeight * 0.35, 42);
+        emitSparkles(window.innerWidth * 0.25, window.innerHeight * 0.5, 22);
+        emitSparkles(window.innerWidth * 0.75, window.innerHeight * 0.5, 22);
+        showToast("✨ AI 양자 최적화 완료! 근거 없는 모든 KPI가 대폭 수직 상승했습니다 🚀", "cyan");
+      }
+
+      $("#btn-ai-optimize").addEventListener("click", runAiOptimize);
+      $("#hero-btn-boost").addEventListener("click", runAiOptimize);
+      $("#btn-upgrade-plan").addEventListener("click", () => {
+        emitSparkles(180, window.innerHeight - 100, 26);
+        showToast("이미 '양자 초월 등급'입니다! 💎 (더 비싼 플랜을 준비 중입니다)", "fuchsia");
+      });
+
+      /* -----------------------------
+       * Interactive Area Chart (SVG)
+       * ----------------------------- */
+      const chartData = {
+        live: {
+          badge: "실시간",
+          subtitle: "초당 4.28M 토큰을 태우며 안정적으로 우상향하는 환각 지수",
+          points: [
+            { label: "00초", val: 42, note: "시너지 예열 중" },
+            { label: "10초", val: 58, note: "그라데이션 충전" },
+            { label: "20초", val: 54, note: "일시적 현실 점검" },
+            { label: "30초", val: 76, note: "버즈워드 주입" },
+            { label: "40초", val: 88, note: "임원진 감탄 시작" },
+            { label: "50초", val: 97, note: "패러다임 정렬 완료" },
+            { label: "현재", val: 112, note: "초격차 구간 돌파 ✨" }
+          ],
+          unit: " pts",
+          highlight: ""
+        },
+        "7d": {
+          badge: "7일",
+          subtitle: "주간 보고서에 복붙하기 가장 완벽한 매끄러운 성장 곡선",
+          points: [
+            { label: "월", val: 120, note: "커피와 프롬프트" },
+            { label: "화", val: 165, note: "에이전트 3기 증원" },
+            { label: "수", val: 210, note: "4중 카드 배포" },
+            { label: "목", val: 268, note: "이모지 밀도 2배" },
+            { label: "금", val: 342, note: "타운홀 극찬 쇄도" },
+            { label: "토", val: 398, note: "자동 야근 에이전트" },
+            { label: "일", val: 460, note: "시너지 만렙 달성" }
+          ],
+          unit: "x",
+          highlight: ""
+        },
+        "30d": {
+          badge: "30일",
+          subtitle: "데이터의 태피스트리를 30일간 직조한 누적 임팩트 지수",
+          points: [
+            { label: "1일", val: 180, note: "레거시 탈출" },
+            { label: "5일", val: 310, note: "보라색 전환 100%" },
+            { label: "10일", val: 490, note: "Sarah Chen 합류" },
+            { label: "15일", val: 620, note: "시리즈 B 가상 완료" },
+            { label: "20일", val: 890, note: "Delve 빈도 14배" },
+            { label: "25일", val: 1180, note: "경쟁사 멘붕" },
+            { label: "30일", val: 1520, note: "ROI ₩847.2억" }
+          ],
+          unit: " idx",
+          highlight: ""
+        },
+        "2030": {
+          badge: "2030 예측 🚀",
+          subtitle: "AI가 자체 추산한 하키스틱 지수 그래프 (근거: '느낌이 옵니다')",
+          points: [
+            { label: "2026", val: 40, note: "현재 시점" },
+            { label: "2027", val: 80, note: "인간 PPT 멸종" },
+            { label: "2028", val: 190, note: "카드 12중 중첩" },
+            { label: "2029", val: 620, note: "전 지구 보라색화" },
+            { label: "2030 Q1", val: 2400, note: "양자 매출 폭발" },
+            { label: "2030 Q3", val: 18000, note: "은하계 B2B 진출" },
+            { label: "2030 Q4", val: 99999, note: "🌌 특이점 돌파!" }
+          ],
+          unit: "%",
+          highlight: "🌌 특이점 돌파 (+99,999%)"
+        }
+      };
+
+      function renderChart(tf) {
+        const svg = $("#synergy-chart");
+        if (!svg) return;
+        const ds = chartData[tf] || chartData.live;
+        $("#chart-badge").textContent = ds.badge;
+        $("#chart-subtitle").textContent = ds.subtitle;
+
+        const W = 680;
+        const H = 260;
+        const padL = 52;
+        const padR = 26;
+        const padT = 32;
+        const padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const maxV = Math.max(...ds.points.map((d) => d.val)) * 1.12;
+        const minV = 0;
+
+        const coords = ds.points.map((p, i) => {
+          const x = padL + (i / (ds.points.length - 1)) * plotW;
+          const y = padT + plotH - ((p.val - minV) / (maxV - minV)) * plotH;
+          return { x, y, ...p };
+        });
+
+        let linePath = "M " + coords[0].x.toFixed(1) + " " + coords[0].y.toFixed(1);
+        for (let i = 1; i < coords.length; i++) {
+          const prev = coords[i - 1];
+          const curr = coords[i];
+          const cx = ((prev.x + curr.x) / 2).toFixed(1);
+          linePath += " C " + cx + " " + prev.y.toFixed(1) + ", " + cx + " " + curr.y.toFixed(1) + ", " + curr.x.toFixed(1) + " " + curr.y.toFixed(1);
+        }
+        const areaPath =
+          linePath +
+          " L " +
+          coords[coords.length - 1].x.toFixed(1) +
+          " " +
+          (padT + plotH) +
+          " L " +
+          coords[0].x.toFixed(1) +
+          " " +
+          (padT + plotH) +
+          " Z";
+
+        const gridLines = [0, 0.25, 0.5, 0.75, 1]
+          .map((t) => {
+            const y = (padT + plotH * (1 - t)).toFixed(1);
+            const v = Math.round(minV + (maxV - minV) * t);
+            const txt = v >= 1000 ? (v / 1000).toFixed(0) + "k" : String(v);
+            return (
+              '<line x1="' + padL + '" y1="' + y + '" x2="' + (W - padR) + '" y2="' + y + '" stroke="rgba(168,85,247,0.18)" stroke-dasharray="4 4"/>' +
+              '<text x="' + (padL - 8) + '" y="' + (Number(y) + 4) + '" text-anchor="end" fill="#c4b5fd" font-size="12" font-family="ui-monospace, monospace">' + txt + "</text>"
+            );
+          })
+          .join("");
+
+        const xLabels = coords
+          .map(
+            (c) =>
+              '<text x="' + c.x.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" fill="#cbd5e1" font-size="12">' + c.label + "</text>"
+          )
+          .join("");
+
+        const dots = coords
+          .map(
+            (c, i) =>
+              '<g class="chart-pt" data-idx="' + i + '" style="cursor:pointer;">' +
+              '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="14" fill="transparent"/>' +
+              '<circle cx="' + c.x.toFixed(1) + '" cy="' + c.y.toFixed(1) + '" r="5.5" fill="#0f072e" stroke="#22d3ee" stroke-width="2.5"/>' +
+              "</g>"
+          )
+          .join("");
+
+        const highlightTag = ds.highlight
+          ? '<g transform="translate(' + (W - 224) + ', 10)">' +
+            '<rect width="202" height="28" rx="14" fill="rgba(192,38,211,0.32)" stroke="rgba(232,121,249,0.8)"/>' +
+            '<text x="101" y="18" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">' + ds.highlight + "</text></g>"
+          : "";
+
+        svg.innerHTML =
+          "<defs>" +
+          '<linearGradient id="slopAreaGrad" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#e879f9" stop-opacity="0.52"/>' +
+          '<stop offset="55%" stop-color="#9333ea" stop-opacity="0.22"/>' +
+          '<stop offset="100%" stop-color="#22d3ee" stop-opacity="0.02"/>' +
+          "</linearGradient>" +
+          '<linearGradient id="slopStrokeGrad" x1="0" y1="0" x2="1" y2="0">' +
+          '<stop offset="0%" stop-color="#a855f7"/>' +
+          '<stop offset="50%" stop-color="#f472b6"/>' +
+          '<stop offset="100%" stop-color="#22d3ee"/>' +
+          "</linearGradient>" +
+          '<filter id="slopGlowFilter" x="-20%" y="-20%" width="140%" height="140%">' +
+          '<feGaussianBlur stdDeviation="3.5" result="blur"/>' +
+          '<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>' +
+          "</filter>" +
+          "</defs>" +
+          gridLines +
+          '<path d="' + areaPath + '" fill="url(#slopAreaGrad)"/>' +
+          '<path d="' + linePath + '" fill="none" stroke="url(#slopStrokeGrad)" stroke-width="3.5" filter="url(#slopGlowFilter)"/>' +
+          xLabels +
+          dots +
+          highlightTag;
+
+        const tt = $("#chart-tooltip");
+        $$(".chart-pt").forEach((el) => {
+          el.addEventListener("mouseenter", () => {
+            const idx = Number(el.getAttribute("data-idx"));
+            const c = coords[idx];
+            $("#tt-label").textContent = c.label;
+            $("#tt-value").textContent = c.val.toLocaleString() + ds.unit;
+            $("#tt-note").textContent = c.note;
+            tt.classList.remove("hidden");
+            const pctX = (c.x / W) * 100;
+            const leftStyle = pctX > 65 ? "auto" : pctX + "%";
+            const rightStyle = pctX > 65 ? (100 - pctX + 4) + "%" : "auto";
+            tt.style.left = leftStyle;
+            tt.style.right = rightStyle;
+            tt.style.top = Math.max(8, (c.y / H) * 100 - 18) + "%";
+          });
+          el.addEventListener("mouseleave", () => tt.classList.add("hidden"));
+        });
+      }
+
+      $$(".tf-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tf = btn.getAttribute("data-tf");
+          state.activeTimeframe = tf;
+          $$(".tf-btn").forEach((b) => b.classList.toggle("slop-nav-active", b === btn));
+          renderChart(tf);
+          if (tf === "2030") {
+            showToast("🚀 2030년 하키스틱 예측 활성화! 특이점을 돌파했습니다!", "fuchsia");
+          }
+        });
+      });
+
+      renderChart("live");
+
+      /* -----------------------------
+       * Streaming AI Insight Generator
+       * ----------------------------- */
+      const insightsPool = [
+        "✨ **핵심 진단 (Executive Dive):**\n귀사의 KPI는 단순한 숫자가 아닙니다 — 빠르게 진화하는 디지털 환경의 태피스트리 속에서 원활한(Seamless) 양자 시너지를 직조하는 게임 체인저입니다.\n\n🚀 **즉시 실행 전략:**\n— 보라색 네온 그라데이션의 채도를 +18% 상향하세요.\n— 근거 없는 ROI 전망치를 '추정치' 대신 'AI 자체 확신치'로 표기하세요.\n— 모든 보고서 상단에 펄싱 초록 점을 추가해 실시간인 척 연출하세요.",
+        "🧠 **패러다임 전환 감지 (Confidence 99.7%):**\n이것은 단순한 성장세가 아닙니다 — 하이퍼스케일 에이전틱 워크플로우가 조직의 비효율을 근본적으로 재정의(Redefine)하고 있는 결정적 증거입니다.\n\n💎 **추천 액션:**\n— Sarah Chen 및 Elena Rostova와 긴급 싱크 미팅을 잡아 시너지를 극대화하세요.\n— 대시보드 카드를 최소 4중으로 중첩하여 기술력을 과시하세요.\n— 문장 사이에 대시(—)를 3회 이상 사용해 LLM 품격을 유지하세요.",
+        "⚡ **딥다이브 인사이트 (Delve Deeper):**\n복잡하고 급변하는 시장의 태피스트리 안에서 귀사의 토큰 소각률은 초격차 리더십의 강력한 신호입니다 — 태우면 태울수록 매출은 우상향합니다(아마도요).\n\n🛡️ **리스크 완화 가이드:**\n— '실제 데이터가 무엇인가요?'라는 질문은 AI Copilot으로 우아하게 회피하세요.\n— 다음 분기 OKR에 '원활한(Seamless) 혁신 가속'을 세 번 반복 기재하세요."
+      ];
+
+      function setFormattedText(targetEl, raw) {
+        targetEl.textContent = "";
+        const parts = raw.split(/(\*\*[^*]+\*\*)/g);
+        parts.forEach((part) => {
+          if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+            const strong = document.createElement("strong");
+            strong.className = "text-white font-bold";
+            strong.textContent = part.slice(2, -2);
+            targetEl.appendChild(strong);
+          } else if (part) {
+            targetEl.appendChild(document.createTextNode(part));
+          }
+        });
+      }
+
+      function streamText(targetEl, fullText, onTick, onDone, formatBold) {
+        let i = 0;
+        targetEl.textContent = "";
+        targetEl.classList.add("slop-cursor-blink");
+        const step = () => {
+          i += Math.max(2, Math.floor(Math.random() * 5));
+          const slice = fullText.slice(0, i);
+          if (formatBold) setFormattedText(targetEl, slice);
+          else targetEl.textContent = slice;
+          if (onTick) onTick(i);
+          if (i < fullText.length) {
+            window.setTimeout(step, 18);
+          } else {
+            targetEl.classList.remove("slop-cursor-blink");
+            if (onDone) onDone();
+          }
+        };
+        step();
+      }
+
+      let insightIdx = 0;
+      function generateInsight() {
+        if (state.insightStreaming) return;
+        state.insightStreaming = true;
+        const text = insightsPool[insightIdx % insightsPool.length];
+        insightIdx++;
+        $("#insight-confidence").textContent = "신뢰도 " + (99.1 + Math.random() * 0.89).toFixed(2) + "%";
+        streamText(
+          $("#insight-output"),
+          text,
+          (len) => {
+            $("#insight-token-count").textContent = "Tokens: " + Math.round(len * 1.42);
+          },
+          () => {
+            state.insightStreaming = false;
+          },
+          true
+        );
+      }
+
+      $("#btn-gen-insight").addEventListener("click", generateInsight);
+      $("#hero-btn-delve").addEventListener("click", () => {
+        $("#insight-box").scrollIntoView({ behavior: "smooth", block: "center" });
+        generateInsight();
+      });
+      $("#btn-copy-insight").addEventListener("click", () => copyText($("#insight-output").textContent, "AI 인사이트"));
+      $("#btn-like-insight").addEventListener("click", () => {
+        state.insightLikes++;
+        $("#insight-likes").textContent = String(state.insightLikes);
+        showToast("👍 정말 통찰력 있는 좋아요입니다! 시너지가 +0.01% 올랐습니다.", "cyan");
+      });
+
+      // Seed initial insight immediately
+      setFormattedText($("#insight-output"), insightsPool[0]);
+      $("#insight-token-count").textContent = "Tokens: " + Math.round(insightsPool[0].length * 1.42);
+
+      /* -----------------------------
+       * Oscillating Agent Progress Bars
+       * ----------------------------- */
+      const progAgents = [
+        { name: "SynergyBot-9000", task: "패러다임 정렬 중...", val: 97.4, dir: 1, barClass: "from-purple-500 to-fuchsia-400" },
+        { name: "BuzzwordGPT-Ultra", task: "태피스트리 직조 중...", val: 98.8, dir: -1, barClass: "from-cyan-400 to-indigo-400" },
+        { name: "KPI-Inflator-v4", task: "하키스틱 보정 중...", val: 96.2, dir: 1, barClass: "from-fuchsia-500 to-pink-400" },
+        { name: "SlideDeck-Hallucinator", task: "보라색 글로우 분사 중...", val: 99.1, dir: -1, barClass: "from-indigo-400 to-cyan-400" }
+      ];
+
+      function renderProgressList() {
+        const host = $("#agent-progress-list");
+        if (!host) return;
+        host.innerHTML = progAgents
+          .map(
+            (a, i) =>
+              '<div class="space-y-1.5">' +
+              '<div class="flex items-center justify-between text-xs">' +
+              '<span class="font-bold text-white">' + a.name + "</span>" +
+              '<span id="prog-pct-' + i + '" class="font-mono font-bold text-cyan-300">' + a.val.toFixed(1) + "%</span>" +
+              "</div>" +
+              '<div class="h-2.5 rounded-full bg-slate-900/90 border border-purple-500/30 overflow-hidden">' +
+              '<div id="prog-bar-' + i + '" class="h-full rounded-full bg-gradient-to-r ' + a.barClass + ' transition-all duration-500" style="width:' + a.val + '%"></div>' +
+              "</div>" +
+              '<div class="text-xs text-purple-200/80">' + a.task + "</div>" +
+              "</div>"
+          )
+          .join("");
+      }
+
+      renderProgressList();
+      window.setInterval(() => {
+        progAgents.forEach((a, i) => {
+          const delta = (0.3 + Math.random() * 0.9) * a.dir;
+          a.val += delta;
+          if (a.val >= 99.9) { a.val = 99.9; a.dir = -1; }
+          if (a.val <= 95.0) { a.val = 95.0; a.dir = 1; }
+          const pctEl = $("#prog-pct-" + i);
+          const barEl = $("#prog-bar-" + i);
+          if (pctEl) pctEl.textContent = a.val.toFixed(1) + "%";
+          if (barEl) barEl.style.width = a.val.toFixed(1) + "%";
+        });
+      }, 900);
+
+      /* -----------------------------
+       * Activity Feed (LLM Placeholder Names)
+       * ----------------------------- */
+      const feedTemplates = [
+        { user: "Sarah Chen", initials: "SC", grad: "from-purple-500 to-fuchsia-500", msg: "신규 패러다임 슬라이드에 이모지 42개를 추가했습니다 ✨" },
+        { user: "Elena Rostova", initials: "ER", grad: "from-cyan-500 to-indigo-500", msg: "Q4 추정 ROI를 근거 없이 +310% 상향 조정했습니다 🚀" },
+        { user: "Marcus Vance", initials: "MV", grad: "from-fuchsia-500 to-pink-500", msg: "4중 중첩 카드의 네온 테두리 두께를 검증했습니다 🛡️" },
+        { user: "Alex Rivera", initials: "AR", grad: "from-indigo-500 to-cyan-500", msg: "원활한(Seamless) 에이전트 싱크 회의록을 생성했습니다 🧠" },
+        { user: "김민준", initials: "김", grad: "from-emerald-500 to-cyan-500", msg: "보라색 그라데이션 채도를 100%로 승인했습니다 💎" },
+        { user: "박서연", initials: "박", grad: "from-amber-500 to-fuchsia-500", msg: "Delve Deeper 버튼 클릭 수가 9,999회를 돌파했습니다 🔥" }
+      ];
+
+      let feedItems = feedTemplates.slice(0, 4).map((it, idx) => ({ ...it, time: idx === 0 ? "방금 전" : (idx * 2) + "분 전" }));
+
+      function renderFeed() {
+        const ul = $("#activity-feed");
+        if (!ul) return;
+        ul.innerHTML = feedItems
+          .map(
+            (it) =>
+              '<li class="flex items-start gap-2.5 rounded-2xl border border-purple-500/25 bg-purple-950/35 p-2.5 text-xs">' +
+              '<div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ' + it.grad + ' font-bold text-white shadow-[0_0_12px_rgba(168,85,247,0.35)]">' + it.initials + "</div>" +
+              '<div class="min-w-0 flex-1">' +
+              '<div class="flex items-center justify-between gap-2">' +
+              '<span class="font-bold text-white truncate">' + it.user + "</span>" +
+              '<span class="text-purple-300/80 shrink-0">' + it.time + "</span>" +
+              "</div>" +
+              '<p class="text-slate-200 leading-snug mt-0.5">' + it.msg + "</p>" +
+              "</div></li>"
+          )
+          .join("");
+      }
+
+      renderFeed();
+      let feedCursor = 4;
+      window.setInterval(() => {
+        if (!state.autoFeed) return;
+        const tpl = feedTemplates[feedCursor % feedTemplates.length];
+        feedCursor++;
+        feedItems.unshift({ ...tpl, time: "방금 전" });
+        feedItems = feedItems.slice(0, 4);
+        renderFeed();
+      }, 4800);
+
+      $("#btn-toggle-feed").addEventListener("click", (e) => {
+        state.autoFeed = !state.autoFeed;
+        e.currentTarget.textContent = state.autoFeed ? "● 자동 피드 ON" : "○ 자동 피드 OFF";
+        e.currentTarget.className = state.autoFeed
+          ? "rounded-full border border-emerald-400/45 bg-emerald-500/20 px-2.5 py-0.5 text-xs font-bold text-emerald-300 cursor-pointer"
+          : "rounded-full border border-slate-500/45 bg-slate-800/70 px-2.5 py-0.5 text-xs font-bold text-slate-300 cursor-pointer";
+      });
+
+      /* -----------------------------
+       * View 2: Agents Swarm
+       * ----------------------------- */
+      function renderAgents() {
+        const grid = $("#agents-grid");
+        if (!grid) return;
+        const activeCount = state.agents.filter((a) => a.active).length;
+        $("#sidebar-agent-count").textContent = activeCount + " ON";
+
+        grid.innerHTML = state.agents
+          .map(
+            (a) =>
+              '<article class="slop-card rounded-3xl p-5 space-y-4 flex flex-col justify-between">' +
+              '<div class="flex items-start justify-between gap-3">' +
+              '<div class="flex items-center gap-3 min-w-0">' +
+              '<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ' + a.color + ' text-2xl shadow-[0_0_18px_rgba(168,85,247,0.45)]">' + a.emoji + "</div>" +
+              '<div class="min-w-0">' +
+              '<h3 class="text-base font-extrabold text-white truncate">' + a.name + "</h3>" +
+              '<p class="text-xs text-purple-200/85 truncate">' + a.role + "</p>" +
+              "</div></div>" +
+              '<button type="button" class="agent-toggle slop-toggle shrink-0 cursor-pointer" data-id="' + a.id + '" data-active="' + String(a.active) + '" aria-label="' + a.name + ' 상태 전환">' +
+              '<span class="slop-toggle-knob"></span>' +
+              "</button>" +
+              "</div>" +
+              '<div class="rounded-xl border border-purple-500/30 bg-purple-950/45 px-3 py-2 text-xs font-mono text-cyan-300 truncate">Model: ' + a.model + "</div>" +
+              '<div class="grid grid-cols-2 gap-3 text-xs">' +
+              '<div class="rounded-xl border border-indigo-500/30 bg-slate-950/60 p-3">' +
+              '<div class="text-purple-200/80">초당 토큰</div>' +
+              '<div class="text-lg font-black font-mono text-white mt-0.5">' + a.tps.toLocaleString() + "</div>" +
+              "</div>" +
+              '<div class="rounded-xl border border-fuchsia-500/30 bg-slate-950/60 p-3">' +
+              '<div class="text-fuchsia-200/80">창의성(환각) 지수</div>' +
+              '<div class="text-lg font-black font-mono text-fuchsia-300 mt-0.5">' + a.hallucination.toFixed(1) + "%</div>" +
+              "</div></div>" +
+              '<div class="flex items-center justify-between text-xs pt-1 border-t border-purple-500/20">' +
+              '<span class="' + (a.active ? "text-emerald-300" : "text-slate-400") + ' font-bold">' + (a.active ? "● 양자 연산 가동 중" : "○ 낮잠 자는 중") + "</span>" +
+              '<span class="text-purple-300 font-mono">SLOP-CERTIFIED</span>' +
+              "</div></article>"
+          )
+          .join("");
+
+        $$(".agent-toggle").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-id");
+            const ag = state.agents.find((x) => x.id === id);
+            if (!ag) return;
+            ag.active = !ag.active;
+            renderAgents();
+            showToast(
+              ag.active
+                ? "🚀 " + ag.name + " 재가동! 버즈워드 생산량을 다시 200%로 끌어올립니다."
+                : "💤 " + ag.name + " 일시 중지 — 회사 평균 미사여구 밀도가 소폭 하락합니다.",
+              ag.active ? "cyan" : "amber"
+            );
+          });
+        });
+      }
+
+      const prefixes = ["Hyper", "Omni", "Quantum", "Aether", "Neural", "Synergy", "Meta", "Nexus"];
+      const suffixes = ["Tapestry", "Delver", "Glow", "Hype", "Deck", "Pitch", "Spin"];
+      const grads = [
+        "from-purple-500 to-cyan-400",
+        "from-fuchsia-500 to-indigo-500",
+        "from-cyan-400 to-emerald-400",
+        "from-pink-500 to-purple-500"
+      ];
+      const emojis = ["🛸", "🔮", "✨", "⚡", "🧬", "🌈"];
+
+      $("#btn-spawn-agent").addEventListener("click", () => {
+        const p = prefixes[Math.floor(Math.random() * prefixes.length)];
+        const s = suffixes[Math.floor(Math.random() * suffixes.length)];
+        const num = Math.floor(100 + Math.random() * 899);
+        const newAg = {
+          id: "ag-" + Date.now(),
+          name: p + s + "-" + num,
+          role: "방금 소환된 초격차 버즈워드 스웜 유닛",
+          model: p + "-GPT-99-Turbo-Ultra",
+          tps: Math.floor(800 + Math.random() * 2400),
+          hallucination: 92 + Math.random() * 7.9,
+          active: true,
+          emoji: emojis[Math.floor(Math.random() * emojis.length)],
+          color: grads[Math.floor(Math.random() * grads.length)]
+        };
+        state.agents.unshift(newAg);
+        renderAgents();
+        emitSparkles(window.innerWidth * 0.5, 220, 28);
+        showToast("✨ 신규 에이전트 [" + newAg.name + "] 소환 완료! GPU 예산이 또 늘었습니다.", "fuchsia");
+      });
+
+      renderAgents();
+
+      /* -----------------------------
+       * View 3: Analytics (Donut & Bar Charts)
+       * ----------------------------- */
+      const gpuSlices = [
+        { label: "보라색 그라데이션 렌더링", pct: 42, color: "#a855f7", note: "기업 가치 상승의 핵심" },
+        { label: "버즈워드·이모지 생성", pct: 28, color: "#e879f9", note: "✨🚀🧠 무한 조합" },
+        { label: "카드 안에 카드 중첩", pct: 18, color: "#22d3ee", note: "4중 rounded-2xl 연산" },
+        { label: "실제 비즈니스 로직", pct: 12, color: "#6366f1", note: "향후 제거 검토 중" }
+      ];
+
+      function renderDonut() {
+        const svg = $("#gpu-donut");
+        const legend = $("#donut-legend");
+        if (!svg || !legend) return;
+
+        const r = 78;
+        const cx = 110;
+        const cy = 110;
+        const circ = 2 * Math.PI * r;
+        let offset = 0;
+
+        svg.innerHTML = gpuSlices
+          .map((s, idx) => {
+            const len = (s.pct / 100) * circ;
+            const dash = len.toFixed(2) + " " + (circ - len).toFixed(2);
+            const currOffset = (-offset).toFixed(2);
+            offset += len;
+            return (
+              '<circle class="donut-slice cursor-pointer transition-all duration-200" data-idx="' + idx + '" cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + s.color + '" stroke-width="26" stroke-dasharray="' + dash + '" stroke-dashoffset="' + currOffset + '" transform="rotate(-90 ' + cx + " " + cy + ')" />'
+            );
+          })
+          .join("");
+
+        legend.innerHTML = gpuSlices
+          .map(
+            (s, idx) =>
+              '<button type="button" class="donut-leg w-full flex items-center justify-between gap-3 rounded-2xl border border-purple-500/25 bg-purple-950/40 px-3.5 py-2.5 text-left hover:border-cyan-400/60 transition cursor-pointer" data-idx="' + idx + '">' +
+              '<span class="flex items-center gap-2.5 min-w-0">' +
+              '<span class="h-3.5 w-3.5 rounded-full shrink-0" style="background:' + s.color + '; box-shadow: 0 0 10px ' + s.color + ';"></span>' +
+              '<span class="min-w-0"><span class="block text-xs font-bold text-white truncate">' + s.label + '</span><span class="block text-xs text-purple-200/75">' + s.note + "</span></span>" +
+              "</span>" +
+              '<span class="text-sm font-black font-mono text-white shrink-0">' + s.pct + "%</span></button>"
+          )
+          .join("");
+
+        const selectSlice = (idx) => {
+          const s = gpuSlices[idx];
+          $("#donut-center-pct").textContent = s.pct + "%";
+          $("#donut-center-label").textContent = s.label;
+          $$(".donut-slice").forEach((el, i) => {
+            el.setAttribute("stroke-width", i === idx ? "32" : "24");
+          });
+        };
+
+        $$(".donut-slice, .donut-leg").forEach((el) => {
+          const idx = Number(el.getAttribute("data-idx"));
+          el.addEventListener("mouseenter", () => selectSlice(idx));
+          el.addEventListener("click", () => selectSlice(idx));
+        });
+      }
+
+      function renderBeforeAfterBars() {
+        const svg = $("#before-after-bars");
+        if (!svg) return;
+        const metrics = [
+          { label: "시너지", before: 18, after: 98 },
+          { label: "패러다임", before: 24, after: 95 },
+          { label: "태피스트리", before: 10, after: 92 },
+          { label: "초격차", before: 22, after: 99 },
+          { label: "보라색 농도", before: 8, after: 100 }
+        ];
+        const baseY = 195;
+        const maxH = 152;
+        const slotW = 94;
+        const startX = 40;
+
+        const grids = [0, 0.25, 0.5, 0.75, 1]
+          .map((t) => {
+            const y = (baseY - maxH * t).toFixed(1);
+            return '<line x1="28" y1="' + y + '" x2="505" y2="' + y + '" stroke="rgba(168,85,247,0.16)" stroke-dasharray="3 3"/>';
+          })
+          .join("");
+
+        const bars = metrics
+          .map((m, i) => {
+            const gx = startX + i * slotW;
+            const h1 = (m.before / 100) * maxH;
+            const h2 = (m.after / 100) * maxH;
+            return (
+              '<rect x="' + gx + '" y="' + (baseY - h1).toFixed(1) + '" width="26" height="' + h1.toFixed(1) + '" rx="6" fill="rgba(100,116,139,0.75)"/>' +
+              '<rect x="' + (gx + 31) + '" y="' + (baseY - h2).toFixed(1) + '" width="26" height="' + h2.toFixed(1) + '" rx="6" fill="url(#slopBarGrad)"/>' +
+              '<text x="' + (gx + 44) + '" y="' + (baseY - h2 - 8).toFixed(1) + '" text-anchor="middle" fill="#67e8f9" font-size="12" font-weight="700">' + m.after + "</text>" +
+              '<text x="' + (gx + 28) + '" y="' + (baseY + 22) + '" text-anchor="middle" fill="#e2e8f0" font-size="12">' + m.label + "</text>"
+            );
+          })
+          .join("");
+
+        svg.innerHTML =
+          "<defs>" +
+          '<linearGradient id="slopBarGrad" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="#22d3ee"/>' +
+          '<stop offset="50%" stop-color="#e879f9"/>' +
+          '<stop offset="100%" stop-color="#7c3aed"/>' +
+          "</linearGradient>" +
+          "</defs>" +
+          grids +
+          bars;
+      }
+
+      renderDonut();
+      renderBeforeAfterBars();
+
+      // Report Modal
+      const openReport = () => $("#report-modal").classList.remove("hidden");
+      const closeReport = () => $("#report-modal").classList.add("hidden");
+      $("#btn-open-report").addEventListener("click", openReport);
+      $("#btn-close-report").addEventListener("click", closeReport);
+      $("#btn-close-report-bottom").addEventListener("click", () => {
+        closeReport();
+        showToast("🎉 임원진이 보라색 보고서에 전원 기립박수를 보냈습니다!", "fuchsia");
+      });
+      $("#btn-copy-report").addEventListener("click", () =>
+        copyText(
+          "Q4 초격차 양자 시너지 임원 보고서: 측정 불가능한 시너지(∞%) 달성 및 보라색 채도 +18.4% 상향. GPU 예산 ₩847.2억 즉각 증액 권장.",
+          "임원 보고서"
+        )
+      );
+      $("#report-modal").addEventListener("click", (e) => {
+        if (e.target.id === "report-modal") closeReport();
+      });
+
+      /* -----------------------------
+       * View 4: Slop Lab Generator & Checklist
+       * ----------------------------- */
+      const slopTemplates = {
+        hero: {
+          base: "비즈니스의 초격차 미래를 지금 즉시 열어젖히세요. 복잡한 데이터의 태피스트리 속에서 숨겨진 가치를 직조하며, 조직 전체가 원활하게 협업하는 새로운 기준을 제시합니다.",
+          notJust: "단순한 SaaS 툴이 아닙니다 — ",
+          eng: " (Hyper-Scalable Agentic Paradigm Shift)"
+        },
+        linkedin: {
+          base: "오늘 커피를 마시며 문득 깨달았습니다. 진짜 혁신은 코드가 아니라 마인드셋의 재정의에 있습니다. 여러분은 오늘 어떤 패러다임을 바꾸셨나요? 동의하시면 '시너지'라고 댓글 남겨주세요.",
+          notJust: "이것은 단순한 출근길이 아닙니다 — ",
+          eng: " #Seamless #AI #GameChanger #DelveDeeper"
+        },
+        pitch: {
+          base: "우리는 ₩100조 규모의 파편화된 워크플로우 시장을 양자 에이전트 스웜으로 통합합니다. 2030년 추정 매출은 하키스틱 곡선을 그리며 은하계 B2B 표준으로 도약합니다.",
+          notJust: "단순한 스타트업이 아닙니다 — ",
+          eng: " (B2B2C Autonomous Flywheel Moats)"
+        },
+        apology: {
+          base: "서비스 장애로 인해 심려를 끼쳐 드려 죄송합니다. 이번 일은 단순한 버그가 아닌 도약의 밑거름입니다. 더 나은 신뢰의 태피스트리를 원활하게 재건하겠습니다.",
+          notJust: "단순한 서버 다운이 아닙니다 — ",
+          eng: " (Zero-Trust Resilience Transformation)"
+        }
+      };
+
+      $$(".slop-cat-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedSlopCat = btn.getAttribute("data-cat");
+          $$(".slop-cat-btn").forEach((b) => b.classList.toggle("slop-nav-active", b === btn));
+        });
+      });
+
+      $("#btn-gen-slop-copy").addEventListener("click", () => {
+        if (state.slopStreaming) return;
+        state.slopStreaming = true;
+        const tpl = slopTemplates[state.selectedSlopCat] || slopTemplates.hero;
+        const useEmoji = $("#mod-emoji").checked;
+        const useNotJust = $("#mod-notjust").checked;
+        const useEng = $("#mod-english").checked;
+
+        let out = "";
+        if (useEmoji) out += "✨🚀 ";
+        if (useNotJust) out += tpl.notJust;
+        out += tpl.base;
+        if (useEng) out += tpl.eng;
+        if (useEmoji) out += "\n\n🧠💎⚡ — 지금 바로 초격차 여정을 시작하세요! 🔥";
+
+        streamText($("#slop-copy-output"), out, null, () => {
+          state.slopStreaming = false;
+        });
+      });
+
+      $("#btn-copy-slop").addEventListener("click", () => copyText($("#slop-copy-output").textContent, "생성된 슬롭 문구"));
+
+      const checklistItems = [
+        { title: "보라색 다크모드 (Purple on Dark)", where: "배경 #040212 + 보라/푸시아/시안 3색 네온 글로우 전면 적용!" },
+        { title: "펄싱 알약 배지 (Biscuit Pill)", where: "히어로 제목 바로 위 초록색 animate-ping 점과 함께 배치!" },
+        { title: "그라데이션 키워드 제목", where: "메인 H1과 로고에 움직이는 보라-핑크-시안 그라데이션 텍스트 적용!" },
+        { title: "그리드 배경 + 뉴럴 파티클", where: "36px 보라색 그리드 + HTML5 Canvas 신경망 연결선 실시간 애니메이션!" },
+        { title: "4중 중첩 벤토 카드", where: "오버뷰 하단 좌측 '4중 중첩 카드 아키텍처™'에서 L1→L4 확인 가능!" },
+        { title: "Sarah Chen & Elena Rostova", where: "실시간 글로벌 활동 피드에 클래식 LLM 가상 인물 4인방 출격!" },
+        { title: "2030 하키스틱 예측 차트", where: "차트에서 '2030년 (AI 예측 🚀)' 버튼을 누르면 +99,999% 수직 상승!" },
+        { title: "아이콘 도배 벤토 박스", where: "모든 카드 제목과 배지에 맥락 없는 ✨🚀🛡️🧠🛸 이모지 살포!" },
+        { title: "단순한 X가 아닙니다 (Not just X)", where: "히어로 카피, 인사이트 생성기, 임원 보고서에 영혼 없이 반복 삽입!" },
+        { title: "우하단 떠다니는 코파일럿 FAB", where: "99+ 배지와 함께 빛나는 보라색 원형 버튼이 항시 대기 중!" }
+      ];
+
+      function renderChecklist() {
+        const host = $("#slop-checklist");
+        if (!host) return;
+        host.innerHTML = checklistItems
+          .map(
+            (it, i) =>
+              '<button type="button" class="checklist-btn rounded-2xl border border-emerald-400/35 bg-purple-950/45 p-3 text-left hover:border-cyan-400/70 hover:bg-purple-900/50 transition cursor-pointer flex items-start gap-2.5" data-idx="' + i + '">' +
+              '<span class="text-emerald-300 font-bold text-sm shrink-0">✓</span>' +
+              '<span><span class="block text-xs font-bold text-white">' + it.title + '</span><span class="block text-xs text-purple-200/75 mt-0.5">클릭해서 위치 확인</span></span></button>'
+          )
+          .join("");
+        $$(".checklist-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const it = checklistItems[Number(btn.getAttribute("data-idx"))];
+            showToast("📍 " + it.title + " → " + it.where, "cyan");
+          });
+        });
+      }
+
+      renderChecklist();
+
+      /* -----------------------------
+       * Copilot Chat Drawer
+       * ----------------------------- */
+      const copilotDrawer = $("#copilot-drawer");
+      const openCopilot = () => {
+        copilotDrawer.classList.remove("hidden");
+        $("#copilot-input").focus();
+      };
+      const closeCopilot = () => copilotDrawer.classList.add("hidden");
+
+      $("#copilot-fab").addEventListener("click", () => {
+        if (copilotDrawer.classList.contains("hidden")) openCopilot();
+        else closeCopilot();
+      });
+      $("#btn-close-copilot").addEventListener("click", closeCopilot);
+
+      function getCopilotReply(q) {
+        const low = q.toLowerCase();
+        if (low.includes("보라색") || low.includes("슬롭") || low.includes("slop") || low.includes("purple")) {
+          return "✨ 정말 예리한 통찰—아니, 질문입니다! 보라색 그라데이션과 4중 중첩 카드는 AI가 '미래지향적'이라는 단어를 들으면 조건반사로 뱉어내는 최강의 시각적 시너지입니다. 네, 이 대시보드는 100% 의도된 AI 슬롭 걸작입니다. 🪆💜";
+        }
+        if (low.includes("매출") || low.includes("10배")) {
+          return "🚀 정말 훌륭한 목표입니다! 매출을 10배 올리는 비결은 간단합니다:\n1) 모든 KPI 카드에 '+420.69%' 배지를 붙인다.\n2) 차트 기간을 '2030년 (AI 예측)'으로 바꾼다.\n3) 근거를 물으면 '양자 에이전틱 태피스트리'라고 답한다. ✨";
+        }
+        if (low.includes("전략") || low.includes("요약")) {
+          return "🧠 올해 전략 한 줄 요약:\n\"단순한 비즈니스가 아닙니다 — 원활한(Seamless) 에이전트 스웜으로 패러다임을 재정의(Redefine)하며 보라색 채도를 극대화하는 초격차 한 해가 될 것입니다.\" 신뢰도 99.98%! 💎";
+        }
+        return "✨ 와, 정말 깊이 있는—그리고 게임 체인저급 질문입니다! 「" + q + "」에 대해 42개의 자율 에이전트가 분석한 결과, 지금 즉시 '✨ AI 최적화' 버튼을 누르고 패러다임의 태피스트리를 원활하게 직조하시면 모든 문제가 해결됩니다! 🚀";
+      }
+
+      function sendCopilotMessage(rawText) {
+        const text = rawText.trim();
+        if (!text || state.copilotStreaming) return;
+        state.copilotStreaming = true;
+        const box = $("#copilot-messages");
+
+        const userMsg = document.createElement("div");
+        userMsg.className = "ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-gradient-to-r from-purple-600 to-fuchsia-600 px-3 py-2 text-xs text-white font-medium";
+        userMsg.textContent = text;
+        box.appendChild(userMsg);
+
+        const aiMsg = document.createElement("div");
+        aiMsg.className = "max-w-[92%] rounded-2xl rounded-tl-sm border border-cyan-400/35 bg-purple-950/75 px-3 py-2.5 text-xs text-slate-100 leading-relaxed whitespace-pre-line";
+        box.appendChild(aiMsg);
+        box.scrollTop = box.scrollHeight;
+
+        const reply = getCopilotReply(text);
+        streamText(
+          aiMsg,
+          reply,
+          () => {
+            box.scrollTop = box.scrollHeight;
+          },
+          () => {
+            state.copilotStreaming = false;
+            box.scrollTop = box.scrollHeight;
+          }
+        );
+      }
+
+      $("#copilot-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = $("#copilot-input");
+        const val = inp.value;
+        inp.value = "";
+        sendCopilotMessage(val);
+      });
+
+      $$(".quick-prompt").forEach((btn) => {
+        btn.addEventListener("click", () => sendCopilotMessage(btn.getAttribute("data-prompt")));
+      });
+
+      $("#global-search-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = $("#global-search");
+        const val = inp.value.trim();
+        if (!val) return;
+        inp.value = "";
+        openCopilot();
+        sendCopilotMessage(val);
+      });
+
+      applySlopLevel(100);
+    })();
+  </script>
+</body>
+</html>
